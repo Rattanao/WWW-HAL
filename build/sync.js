@@ -35,7 +35,8 @@ function pageLinks(t, h) {
   for (const [from, to] of Object.entries({ ...t.links, ...t.pages })) h = h.split(`href="${from}"`).join(`href="${to}"`);
   return h.split('href="./"').join(`href="${indexOf(t)}"`).split('location.href = "./"').join(`location.href = "${indexOf(t)}"`);
 }
-const raw = (repo, file) => `https://raw.githubusercontent.com/Rattanao/${repo}/HEAD/${file}`;
+// REF_<repo>=<commit> (e.g. REF_DO=7fc6dff) reads that commit instead of HEAD, for when the raw CDN still serves the old file
+const raw = (repo, file) => `https://raw.githubusercontent.com/Rattanao/${repo}/${process.env["REF_" + repo.replace(/-/g, "_")] || "HEAD"}/${file}`;
 async function get(repo, file, binary) {
   const r = await fetch(raw(repo, file) + "?t=" + Date.now(), { cache: "no-store" });
   if (!r.ok) return null;
