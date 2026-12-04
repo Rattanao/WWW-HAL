@@ -94,7 +94,7 @@ details summary { cursor: pointer; color: var(--muted); }
 </head>
 <body>
 <header class="bar"><div class="brand"><span class="logo-badge"><img src="assets/hal-logo-hd.png" alt="Heung A Line"></span><h1>MMAN — Cut B/Ls + Change Status → <span id="outName">MMAN_LCH.txt</span></h1></div>
-  <div class="by">Project by Ms. Rattana Mudlae<br>Position Import DOC.<br><span style="opacity:.75;font-size:12px">Version 11/11/2026 · 2 SHED boxes + guide</span></div>
+  <div class="by">Project by Ms. Rattana Mudlae<br>Position Import DOC.<br><span style="opacity:.75;font-size:12px">Version 04/12/2026 · names in 4 places, no address</span></div>
 </header>
 <main>
   <div class="card">
@@ -163,7 +163,7 @@ details summary { cursor: pointer; color: var(--muted); }
         <li>col 844-845 = first 2 letters of the POL (in place of TH)</li>
         <li>Container lines = Status from column B (e.g. 8&nbsp;&nbsp;N → 9&nbsp;&nbsp;N); empty = unchanged</li>
         <li>Package unit PG → PX on every B/L · the O before the description (col 3804) → 5 only on B/Ls with Status 9 N · other B/Ls keep O (TRANSIT/TRANSHIPMENT use 7/3/L, see below)</li>
-        <li>Consignee name (col 881, 974) and notify name (col 1765) = the notify name at col 1672 (TH + name), single-spaced only, on every B/L (BKK and LCH) · at col 974 and 1765 only the name part changes, the address after it stays · except TRANSIT/TRANSHIPMENT B/Ls, never changed</li>
+        <li>Consignee name (col 881, 974) and notify name (col 1765) = the notify name at col 1672 (TH + name), single-spaced only, on every B/L · at col 974 and 1765 only the name is left, the address or anything after it is removed · except TRANSIT/TRANSHIPMENT B/Ls, never changed</li>
         <li>TRANSIT/TRANSHIPMENT B/Ls: col 1670-1671 (the TH before the notify name) = destination country LA=LAO · MM=MYANMAR · KH=CAMBODIA · CN=CHINA · PG=PAPUA NEW GUINEA · MY=MALAYSIA</li>
         <li>Every B/L except TRANSIT/TRANSHIPMENT: clears the notify tax ID (col 1742-1754) and the consignee (col 1416-1669) / notify (col 2207-2460) addresses · the consignee tax ID and branch code stay</li>
         <li>TRANSIT/TRANSHIPMENT B/Ls: col 3804 (the letter before the description) TRANSIT = 7 · TRANSIT to LAOS = per "CARGO MOVEMENT = L / 7" in the MMAN (none = 7) · TRANSHIPMENT = 3 · other B/Ls keep O (Status 9 N = 5)</li>
@@ -227,26 +227,15 @@ function fixNames(line) {
     }
     return null;
   };
-  const lead = full => (full.match(/^\s*\S+(?: \S+)*/) || [""])[0];  // name before the first double space
   let nw = words(oldN);
   if (!nw) nw = words(prefix(nFull, words(oldC)) || "");  // no notify name: the name written at 1765
   if (!nw) return [line, "differ"];
   nw = nw.slice(0, NAME.W);
   let out = setAt(line, NAME.C_NAME, nw.padEnd(NAME.W));
   out = setAt(out, NAME.N_NAME, nw.padEnd(NAME.W));
-  const cFull = out.slice(NAME.C_FULL, NAME.C_FULL + NAME.W_FULL);
-  let part = oldC ? prefix(cFull, words(oldC)) : null;
-  if (part === null && cFull.trim()) part = lead(cFull);  // a different name sits there: replace it anyway
-  if (part !== null) {
-    const nf = nw + cFull.slice(part.length);
-    if (!nf.slice(NAME.W_FULL).trim()) out = setAt(out, NAME.C_FULL, nf.slice(0, NAME.W_FULL).padEnd(NAME.W_FULL));
-  }
-  part = prefix(nFull, words(oldC)) ?? prefix(nFull, words(oldN));
-  if (part === null) part = lead(nFull);  // a different name (or nothing) sits there: replace it anyway
-  if (part !== null) {
-    const nf = nw + nFull.slice(part.length);
-    if (!nf.slice(NAME.W_FULL).trim()) out = setAt(out, NAME.N_FULL, nf.slice(0, NAME.W_FULL).padEnd(NAME.W_FULL));
-  }
+  // consignee name+address (974) and notify name+address (1765) = the name only, the rest blank
+  out = setAt(out, NAME.C_FULL, nw.padEnd(NAME.W_FULL));
+  out = setAt(out, NAME.N_FULL, nw.padEnd(NAME.W_FULL));
   return [out, out === line ? "same" : "changed"];
 }
 let txtBuf = null, listRows = null, outBytes = null, cutBuf = null;
