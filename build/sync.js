@@ -21,6 +21,7 @@ const SOURCES = [
   { id: "cut-bl",        repo: "CUT-BL" },            // guide written for the combined site
   { id: "bayplan",       repo: "Bayplan" },          // guide written for the combined site
   { id: "sum-edi",       repo: "Sum-edi" },           // guide written for the combined site
+  { id: "icd",           repo: "ICD" },               // "ICD DOC." (split one SHED out of the vessel files), added 2026-12-04; guide written for the combined site
   { id: "do",            repo: "DO",                 guide: true, bilingual: true,   // page + guide already in English / TH-EN
     index: "do-checkdem.html", pages: { "do.html": "do.html" }, links: { "checkdem.html": "do-checkdem.html" } },   // since 2026-11-13 the repo's index.html is ① CHECK DEM, do.html is ② DO
 ];

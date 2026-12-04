@@ -16,6 +16,7 @@
     "cut-bl": { w: 982, h: 670, marks: [[1,4.89,11.19,26.68,4.18],[2,4.89,25.13,90.22,5.07],[3,4.89,58.4,90.22,9.96],[4,4.89,45.27,44.5,5.82],[6,50.41,45.27,44.7,5.82]] },
     "bayplan": { w: 982, h: 595, marks: [[1,4.89,12.78,90.22,7.06],[2,4.89,32.95,90.22,7.06],[3,22.91,42.7,22.81,5.72],[4,4.89,74.68,8.59,6.22],[5,85.32,74.51,9.79,6.56]] },
     "sum-edi": { w: 982, h: 569, marks: [[1,4.99,14.94,43.33,7.38],[2,49.34,12.48,21.66,9.84],[3,4.99,32.34,29.33,5.98],[4,4.99,43.94,29.33,6.33],[5,72.02,8.61,22.99,5.98],[7,85.26,15.99,9.75,6.33]] },
+    "icd": { w: 982, h: 248, marks: [[1,4.99,34.27,38.06,16.94],[2,44.07,36.69,19.03,14.52],[3,64.11,36.69,19.03,14.52],[4,84.16,19.76,10.85,13.71],[6,84.16,36.69,9.75,14.52]] },
     "do": { w: 982, h: 439, marks: [[1,4.99,26.42,56.03,9.57],[2,62.04,26.42,32.97,9.57],[3,4.99,43.51,27.5,9.57],[4,62.04,43.28,13.24,9.79],[5,76.29,44.87,8.16,8.2],[7,85.26,44.87,9.75,8.2]] }
   };
 
@@ -58,6 +59,14 @@
       ["เลือก <b>LATKRABANG GATE</b> (2 หรือ 8) สำหรับหน้า THLKR", "Choose the <b>LATKRABANG GATE</b> (2 or 8) for the THLKR pages"],
       ["กด <b>Process</b>", "Click <b>Process</b>"],
       ["ตรวจตารางและกล่องแจ้งเตือน ดูภาพเอกสารด้วย <b>Full view</b> แล้วกด <b>Download all</b> (SUM-EDI.pdf, SUMMARY.pdf, MF-….pdf, CNTRS.pdf)", "Check the table and the warning box, view pages with <b>Full view</b>, then click <b>Download all</b> (SUM-EDI.pdf, SUMMARY.pdf, MF-….pdf, CNTRS.pdf)"],
+      ["กด <b>Clear files</b> เพื่อเริ่มงานใหม่", "Click <b>Clear files</b> to start a new job"]
+    ],
+    "icd": [
+      ["ลากไฟล์ทั้งลำมาวางพร้อมกัน: <b>CLIS</b> (.txt 2 ไฟล์ + .xml) · <b>MMAN</b> (.txt + .xml) · <b>MF.xls</b> · <b>CNTRS.xls</b>", "Drop the whole-vessel files here together: <b>CLIS</b> (2 .txt + .xml) · <b>MMAN</b> (.txt + .xml) · <b>MF.xls</b> · <b>CNTRS.xls</b>"],
+      ["เลือก <b>SHED NO.</b> ที่จะแยก: 0332 LKB · 0110 BMT · 0302 SCT", "Choose the <b>SHED NO.</b> to split out: 0332 LKB · 0110 BMT · 0302 SCT"],
+      ["เลือก <b>GATE</b> (เฉพาะ LKB): ESCO GATE 2 หรือ TIFFA GATE 8", "Choose the <b>GATE</b> (LKB only): ESCO GATE 2 or TIFFA GATE 8"],
+      ["กด <b>Process</b>", "Click <b>Process</b>"],
+      ["กด <b>Fill BY.. by rule</b> (หรือเลือก REMARK เองทีละตู้ในตาราง) จนขึ้น ✓ ตรวจกล่องผลตรวจ แล้วกด <b>Download all</b> เลือกโฟลเดอร์ครั้งเดียว — ถ้ามีปุ่ม <b>Split …</b> SHED อื่น ให้ดาวน์โหลดก่อนแล้วกดปุ่มนั้นต่อ", "Click <b>Fill BY.. by rule</b> (or choose each REMARK in the table) until it shows ✓, check the result box, then click <b>Download all</b> and choose the folder once — if a <b>Split …</b> button for another SHED shows, download first, then click it"],
       ["กด <b>Clear files</b> เพื่อเริ่มงานใหม่", "Click <b>Clear files</b> to start a new job"]
     ],
     "do": [

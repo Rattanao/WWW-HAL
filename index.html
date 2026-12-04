@@ -152,6 +152,7 @@ const ICON = {
   cut:   '<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 17M8 15.5L20 7"/>',
   ship:  '<path d="M3 17l2 4h14l2-4z"/><path d="M6 17V11h12v6M9 11V7h6v4M12 3v4"/>',
   sum:   '<path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/>',
+  split: '<path d="M4 12h6l4-6h6M10 12l4 6h6"/><path d="M17 3l3 3-3 3M17 15l3 3-3 3"/>',
   doc:   '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'
 };
 const GROUPS = [
@@ -164,7 +165,8 @@ const GROUPS = [
     { id: "bayplan",       title: "Bayplan HUL",        desc: "Bayplan (.asc): keep HUL containers for LCH / BKK · HAL / HAC / HAS → HUL · RF TEMP -250C → -25C", src: "tools/bayplan.html", guide: "tools/guide-bayplan-en.html", icon: "ship" }
   ]},
   { name: "Manifest summary", tools: [
-    { id: "sum-edi", title: "SUM-EDI", desc: "Split the vessel MF by DELIVERY (from CNTRS) + SOC containers → SUM-EDI.pdf + SUMMARY.pdf", src: "tools/sum-edi.html", guide: "tools/guide-sum-edi-en.html", icon: "sum" }
+    { id: "sum-edi", title: "SUM-EDI", desc: "Split the vessel MF by DELIVERY (from CNTRS) + SOC containers → SUM-EDI.pdf + SUMMARY.pdf", src: "tools/sum-edi.html", guide: "tools/guide-sum-edi-en.html", icon: "sum" },
+    { id: "icd", title: "ICD DOC.", desc: "Split one SHED (LKB 0332 · BMT 0110 · SCT 0302) out of the vessel CLIS · MMAN · MF · CNTRS · REMARK BY TRAIN / TRUCK / BARGE", src: "tools/icd.html", guide: "tools/guide-icd-en.html", icon: "split" }
   ]},
   { name: "Delivery Order (D/O)", tools: [
     { id: "do", title: "DO", desc: "Add DEM / power charge start dates and SPECIAL CONTAINER to the D/O (.pdf)", src: "tools/do-checkdem.html", guide: "tools/guide-do.html", icon: "doc" }
