@@ -133,13 +133,13 @@
     <p class="rules">
       <b>Every D/O</b>: DEM start date ·
       <b>DG</b> (<code>UN</code> / <code>CLASS</code>): adds SPECIAL CONTAINER ·
-      <b>Reefer</b> (<code>20RF</code> / <code>40RH</code> / <code>TEMP</code>): adds the power-charge start date ·
+      <b>Reefer</b> (size <code>20RF</code> / <code>40RH</code> / <code>R40H</code>; the word TEMP alone is not enough): adds the power-charge start date ·
       <b>ISO TANK + DG</b>: SPECIAL CONTAINER only ·
       <b>CFS split</b> (master B/L + A, B, C…): no DEM · <b>Single CFS</b>: same as CY ·
       <b>ATTACHED RIDER</b> pages: left as they are<br>
       <b>Merge</b>: per B/L, DO → ATTACHED → container-opening form / removal request ·
       <b>Form check</b>: vessel, arrival date (auto-corrected to the D/O), CNTR, CNEE, B/L NO., STATUS (FCL = CY, CFS = devanning, LCL = transport)<br>
-      <b>Print x2</b>: CY two of each B/L in a row (1,1,2,2) · CFS two sets per master B/L (A,B,C,A,B,C)<br>
+      <b>Print x2</b>: two of each B/L in a row (1,1,2,2) · split D/Os (master + A, B, C…, CFS or CY) two sets (A,B,C,A,B,C)<br>
       <b>Dates</b>: from CHECK DEM, or type DEM. and/or reefer power above and press <b>Process</b>
       (used for every B/L without a CHECK DEM date) · change one B/L in the table, then press <b>Process</b> ·
       reefer power with no date at all = ATA + 3 days<br>
@@ -175,7 +175,7 @@
     <div class="preview hidden" id="preview"><p id="previewText"></p><canvas id="canvas"></canvas></div>
   </section>
 </main>
-<footer><a href="guide-do.html">Guide / download program</a> · <a href="https://github.com/Rattanao/DO">github.com/Rattanao/DO</a> · version 2026-12-04d</footer>
+<footer><a href="guide-do.html">Guide / download program</a> · <a href="https://github.com/Rattanao/DO">github.com/Rattanao/DO</a> · version 2026-12-11b</footer>
 
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -188,7 +188,8 @@ const SCALE = 6;                      // canvas px per pt (notes are embedded as
 const RE_BL = /HASL\w+/;
 // DG class must be a real class / division (CL 2.0 in a store name is not DG)
 const RE_DG = /\bUN\s*(NO\.?)?\s*:?\s*\d{4}\b|\bCL(ASS)?\s*:?\s*(1\.[1-6]|2\.[1-3]|4\.[1-3]|5\.[12]|6\.[12]|[1-9])(?!\d|\.\d)/;
-const RE_REEFER = /\b(20|40|45)R[FH]|\bTEMP\b/;
+// reefer only by container size (20RF / 40RH / R40H ...), never by the word TEMP alone: "HIGH TEMP. TYPE" goods are not reefer (user, 2026-12-11)
+const RE_REEFER = /\b(20|40|45)R[FH]|\bR(20|40|45)[FH]\b/;
 const RE_TANK = /ISO\s*TANK|\b\d\dTK\b/;
 const RE_STATUS = /\b(CY|CFS)\s*\/\s*(CY|CFS)\b/;
 const KINDS = { "GENERAL": "DDEBF7", "DG": "FFE0B2", "REEFER": "C8E6C9", "REEFER+DG": "E1BEE7", "ISO TANK+DG": "FFCDD2", "ATTACHED RIDER": "BBDEFB", "ATTACHED SHEET": "D1C4E9", "OPENING FORM": "FFF59D", "REMOVAL REQUEST": "FFF59D", "SKIPPED": "E0E0E0" };
@@ -792,7 +793,7 @@ async function run(keep) {
 }
 
 // x2 for printing. A B/L = its page plus any ATTACHED RIDER pages after it.
-// CY: each B/L twice in a row (1,1,2,2). CFS: each master B/L's set of house B/Ls twice as separate sets (A,B,C,A,B,C).
+// Single B/L twice in a row (1,1,2,2). Split D/Os (master + house B/Ls), CFS or CY: the set twice (A,B,C,A,B,C).
 // B/Ls of CFS D/Os with Measurement 0: left out of both files until the D/O is fixed
 const blockedBls = rows => new Set(rows.filter(r => r.noCbm).map(r => r.bl));
 const printable = rows => { const b = blockedBls(rows); return rows.map((r, i) => i).filter(i => !b.has(rows[i].bl)); };
@@ -803,9 +804,9 @@ function printOrder(rows) {
   const order = [];
   for (let k = 0; k < bls.length;) {
     const { cfs, master, idx } = bls[k];
-    if (!cfs) { order.push(...idx, ...idx); k++; continue; }
+    // split D/Os (master + ...A, ...B), CFS or CY: the whole set twice (M,A,B,M,A,B) (CY too: user, 2026-12-11)
     const set = [];
-    while (k < bls.length && bls[k].cfs && bls[k].master === master) set.push(...bls[k++].idx);
+    while (k < bls.length && bls[k].master === master) set.push(...bls[k++].idx);
     order.push(...set, ...set);
   }
   return order;
