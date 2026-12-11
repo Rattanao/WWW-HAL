@@ -49,9 +49,9 @@ footer a{color:var(--navy)}
 </style><script src="embed.js"></script>
 </head><body>
 <!-- ATTACHED SHEET maker: type VESSEL, BL NO., SHIPPING MARK and DESCRIPTION (text and / or pictures), then print, or
-     save "Attached <BL NO.>.pdf" into the folder chosen with "Choose folder". Everything runs in this browser: nothing
+     save "Attached <BL NO.>.pdf" where the user picks in the Save window. Everything runs in this browser: nothing
      is uploaded and no portal / SVMS data is read. VESSEL and BL NO. are remembered in this browser; text
-     and pictures are not kept. The chosen save folder is remembered in this browser. -->
+     and pictures are not kept. -->
 <header><div class="wrap"><span class="brand"><img src="assets/hal-logo-hd.png" alt="Heung A Line"></span><h1>ATTACHED SHEET</h1><p>Make the *AS PER ATTACHED SHEET* page (SHIPPING MARK / DESCRIPTION too long) · print or SAVE PDF</p><span class="by">Project by Ms. Rattana Mudlae<br>Position Import DOC.</span></div></header>
 <main class="wrap"><section class="card">
 <form class="row" onsubmit="atPrint();return false">
@@ -67,12 +67,11 @@ footer a{color:var(--navy)}
 <button type="button" class="pick">Choose file</button><input type="file" accept="image/*" multiple hidden><div class="ths"></div></div></div>
 </div>
 <div class="act"><button type="button" class="main" onclick="atPrint()">&#128424; PRINT ATTACHED</button>
-<button type="button" class="save" id="at_save" onclick="atSave()" title="Save Attached <BL NO.>.pdf into the chosen folder">&#128190; SAVE PDF</button>
-<span class="dir">Save to: <b id="at_dir">(no folder chosen yet)</b> <button type="button" onclick="atPick()">Choose folder</button></span>
+<button type="button" class="save" id="at_save" onclick="atSave()" title="Save Attached <BL NO.>.pdf - choose where in the Save window">&#128190; SAVE PDF</button>
 <button type="button" onclick="atClear()" title="Clear SHIPPING MARK and DESCRIPTION (text and pictures) · VESSEL and BL NO. stay">Clear</button>
 <span class="st" id="at_st"></span>
 <span class="note">Only the filled boxes are printed · pictures print under that box's text · long text goes on to a new page (PAGE 1/2 …) · in the print window set Scale = Default / 100%.
-SAVE PDF saves <b>Attached &lt;BL NO.&gt;.pdf</b> into the chosen folder only (Chrome / Edge) · Clear empties SHIPPING MARK / DESCRIPTION (vessel and BL NO. are kept)</span></div>
+SAVE PDF opens a Save window every time to choose where <b>Attached &lt;BL NO.&gt;.pdf</b> goes (Chrome / Edge) · Clear empties SHIPPING MARK / DESCRIPTION (vessel and BL NO. are kept)</span></div>
 </section>
 <details class="guide"><summary>How to use</summary><ul>
 <li>Type <b>VESSEL</b> and <b>BL NO.</b> (remembered for next time · Clear does not remove them)</li>
@@ -80,7 +79,7 @@ SAVE PDF saves <b>Attached &lt;BL NO.&gt;.pdf</b> into the chosen folder only (C
 <li>Paste the <b>SHIPPING MARK</b> / <b>DESCRIPTION</b> text (line breaks are kept) · an empty box is not printed</li>
 <li>Add a picture: screenshot <code>PRT SC</code> → click the 📷 bar → <code>Ctrl+V</code> · drop a file · or Choose file · × removes a picture</li>
 <li><b>PRINT ATTACHED</b> → A4 print window (if pop-ups are blocked, allow pop-ups for this page)</li>
-<li><b>SAVE PDF</b> → <code>Attached &lt;BL NO.&gt;.pdf</code> into the chosen folder (choose the folder the first time · asks before replacing a file with the same name)</li>
+<li><b>SAVE PDF</b> → <code>Attached &lt;BL NO.&gt;.pdf</code> → a Save window opens every time: choose the folder and click Save (file name filled in · opens at the last folder · Windows asks before replacing a file with the same name)</li>
 <li>Everything runs in the browser; no file or picture is uploaded</li>
 </ul></details>
 </main>
@@ -176,21 +175,7 @@ var w=window.open('','_blank');if(!w){alert('Allow pop-ups for this page to prin
 atDoc(w.document,x.b);atLayout(w.document,x);
 atWait(w.document).then(function(){setTimeout(function(){w.focus();w.print()},300)})}
 
-// ---------- SAVE PDF: only into the folder chosen with "Choose folder" (remembered in this browser) ----------
-var DIR=null;
-function idb(){return new Promise(function(ok,no){var r=indexedDB.open('attached-sheet',1);
-r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}})}
-function idbGet(k){return idb().then(function(db){return new Promise(function(ok){var q=db.transaction('kv').objectStore('kv').get(k);
-q.onsuccess=function(){ok(q.result)};q.onerror=function(){ok(null)}})})}
-function idbSet(k,v){return idb().then(function(db){db.transaction('kv','readwrite').objectStore('kv').put(v,k)}).catch(function(){})}
-function atShowDir(){$('at_dir').textContent=DIR?DIR.name:'(no folder chosen yet)'}
-idbGet('dir').then(function(d){if(d){DIR=d;atShowDir()}}).catch(function(){});
-async function atPick(){if(!window.showDirectoryPicker){alert('SAVE PDF needs Google Chrome or Microsoft Edge.');return null}
-try{DIR=await window.showDirectoryPicker({id:'attached-sheet',mode:'readwrite'})}catch(e){return null}
-idbSet('dir',DIR);atShowDir();return DIR}
-async function atFolder(){if(DIR){try{var p=await DIR.queryPermission({mode:'readwrite'});
-if(p!='granted')p=await DIR.requestPermission({mode:'readwrite'});if(p=='granted')return DIR}catch(e){}}
-return atPick()}
+// ---------- SAVE PDF: every save opens the Windows "Save As" window, the user picks where the file goes ----------
 // one page -> picture (2.5x = 240 dpi), RGB, zlib-compressed for the PDF
 async function atRaster(pg){var S=2.5,W=pg.offsetWidth,H=pg.offsetHeight,xml=new XMLSerializer().serializeToString(pg),
 css=(CSS+'.fo .pg{margin:0}').replace(/&/g,'&amp;').replace(/</g,'&lt;'),
@@ -219,17 +204,17 @@ put(t+'trailer\n<</Size '+N+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF\n');
 return new Blob(parts,{type:'application/pdf'})}
 async function atSave(){var x=atData();if(!x)return;
 if(!x.b){alert('Fill BL NO. first (the file is named Attached <BL NO.>.pdf).');$('at_b').focus();return}
-if(!window.showDirectoryPicker){alert('SAVE PDF needs Google Chrome or Microsoft Edge.');return}
-var d=await atFolder();if(!d){atStatus('Not saved: no folder chosen.');return}
-var name=('Attached '+x.b).replace(/[\\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.pdf',ex=false;
-try{await d.getFileHandle(name);ex=true}catch(e){}
-if(ex&&!confirm(name+' is already in folder "'+d.name+'". Replace it?')){atStatus('Not saved.');return}
-var bt=$('at_save'),fr=document.createElement('iframe');bt.disabled=true;atStatus('Saving '+name+' ...');
+if(!window.showSaveFilePicker){alert('SAVE PDF needs Google Chrome or Microsoft Edge.');return}
+var name=('Attached '+x.b).replace(/[\\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.pdf',fh;
+// ask where to save first (the window must open straight from the click); Windows itself asks before replacing a file
+try{fh=await window.showSaveFilePicker({id:'attached-sheet',suggestedName:name,types:[{description:'PDF',accept:{'application/pdf':['.pdf']}}]})}
+catch(e){if(e&&e.name=='AbortError'){atStatus('Not saved.');return}alert('Could not open the Save window: '+(e&&e.message||e));return}
+name=fh.name;var bt=$('at_save'),fr=document.createElement('iframe');bt.disabled=true;atStatus('Saving '+name+' ...');
 fr.style.cssText='position:fixed;left:-10000px;top:0;width:900px;height:1200px;border:0';document.body.appendChild(fr);
 try{var D=fr.contentDocument;atDoc(D,x.b);var pages=atLayout(D,x);await atWait(D);var imgs=[];
 for(var i=0;i<pages.length;i++)imgs.push(await atRaster(pages[i]));
-var fh=await d.getFileHandle(name,{create:true}),ws=await fh.createWritable();await ws.write(atPdf(imgs));await ws.close();
-atStatus('✔ Saved '+name+' ('+pages.length+' page'+(pages.length>1?'s':'')+') in folder "'+d.name+'"')}
+var ws=await fh.createWritable();await ws.write(atPdf(imgs));await ws.close();
+atStatus('✔ Saved '+name+' ('+pages.length+' page'+(pages.length>1?'s':'')+')')}
 catch(e){atStatus('');alert('Could not save the PDF: '+(e&&e.message||e))}
 finally{fr.remove();bt.disabled=false}}
 </script>
