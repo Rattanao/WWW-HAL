@@ -171,7 +171,7 @@ const GROUPS = [
   ]},
   { name: "Delivery Order (D/O)", tools: [
     { id: "do", title: "DO", desc: "Add DEM / power charge start dates and SPECIAL CONTAINER to the D/O (.pdf)", src: "tools/do-checkdem.html", guide: "tools/guide-do.html", icon: "doc" },
-    { id: "attached", title: "*AS PER ATTACHED SHEET*", desc: "AS PER ATTACHED SHEET page for a B/L or D/O when the SHIPPING MARK / DESCRIPTION is too long · PRINT or SAVE PDF", src: "tools/attached.html", guide: "tools/guide-attached-en.html", icon: "clip" }
+    { id: "attached", title: "*AS PER ATTACHED SHEET*", menu: "ATTACHED", desc: "AS PER ATTACHED SHEET page for a B/L or D/O when the SHIPPING MARK / DESCRIPTION is too long · PRINT or SAVE PDF", src: "tools/attached.html", guide: "tools/guide-attached-en.html", icon: "clip" }
   ]}
 ];
 const TOOLS = GROUPS.flatMap(g => g.tools.map(t => ({ ...t, group: g.name })));
@@ -181,7 +181,7 @@ $("menu").innerHTML = GROUPS.map(g => `
   <div class="group">
     <button class="group-head">${g.name}<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg></button>
     <div class="items">${g.tools.map(t =>
-      `<a class="item" href="#${t.id}" data-id="${t.id}"><svg viewBox="0 0 24 24">${ICON[t.icon]}</svg>${t.title}</a>`).join("")}
+      `<a class="item" href="#${t.id}" data-id="${t.id}"><svg viewBox="0 0 24 24">${ICON[t.icon]}</svg>${t.menu || t.title}</a>`).join("")}
     </div>
   </div>`).join("");
 
