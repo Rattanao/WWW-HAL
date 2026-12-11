@@ -65,7 +65,7 @@
     "attached": [
       ["กรอก <b>VESSEL</b> และ <b>BL NO.</b> (จำไว้ให้ ครั้งหน้าเปิดมายังอยู่)", "Type <b>VESSEL</b> and <b>BL NO.</b> (remembered for next time)"],
       ["วางข้อความ <b>SHIPPING MARK</b> / <b>DESCRIPTION</b> (คงการขึ้นบรรทัด · ช่องว่างไม่พิมพ์)", "Paste the <b>SHIPPING MARK</b> / <b>DESCRIPTION</b> text (line breaks kept · an empty box is not printed)"],
-      ["ใส่รูป (ถ้ามี): แคปจอ <code>Win+Shift+S</code> → คลิกแถบ 📷 → <code>Ctrl+V</code> · ลากไฟล์มาวาง · หรือ Choose file", "Add a picture (optional): screenshot <code>Win+Shift+S</code> → click the 📷 bar → <code>Ctrl+V</code> · drop a file · or Choose file"],
+      ["ใส่รูป (ถ้ามี): แคปจอ <code>PRT SC</code> → คลิกแถบ 📷 → <code>Ctrl+V</code> · ลากไฟล์มาวาง · หรือ Choose file", "Add a picture (optional): screenshot <code>PRT SC</code> → click the 📷 bar → <code>Ctrl+V</code> · drop a file · or Choose file"],
       ["กด <b>PRINT ATTACHED</b> → หน้าต่างพิมพ์ A4 (ตั้ง Scale = Default / 100%)", "Click <b>PRINT ATTACHED</b> → A4 print window (set Scale = Default / 100%)"],
       ["หรือกด <b>SAVE PDF</b> → <code>Attached &lt;BL NO.&gt;.pdf</code> ลงโฟลเดอร์ที่เลือก (ครั้งแรกให้เลือกโฟลเดอร์)", "Or click <b>SAVE PDF</b> → <code>Attached &lt;BL NO.&gt;.pdf</code> into the chosen folder (choose it the first time)"],
       ["กด <b>Clear</b> เพื่อทำ B/L ถัดไป (VESSEL / BL NO. ยังอยู่)", "Click <b>Clear</b> for the next B/L (VESSEL / BL NO. stay)"]
