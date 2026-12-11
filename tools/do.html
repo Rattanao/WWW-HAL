@@ -175,7 +175,7 @@
     <div class="preview hidden" id="preview"><p id="previewText"></p><canvas id="canvas"></canvas></div>
   </section>
 </main>
-<footer><a href="guide-do.html">Guide / download program</a> · <a href="https://github.com/Rattanao/DO">github.com/Rattanao/DO</a> · version 2026-12-11e</footer>
+<footer><a href="guide-do.html">Guide / download program</a> · <a href="https://github.com/Rattanao/DO">github.com/Rattanao/DO</a> · version 2026-12-11f</footer>
 
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -477,7 +477,12 @@ async function fill(pdfs, xlsBytes, size, dates, ov) {
       : /อารักขาของศุลกากร/.test(pg.text) ? "open2"
       : "sheet";
     const m = pg.text.match(RE_BL);
-    pg.bl = m ? m[0] : lastBl;                 // คำร้อง (page 2) has no B/L: it belongs to the form before it
+    // an ATTACHED sheet saved as a picture (Attached.html SAVE PDF, "Attached HASLS21261200433.pdf") has no text:
+    // its B/L no. is only in the file name (user, 2026-12-11)
+    const fm = (pdfs[pg.fi] && pdfs[pg.fi].name || "").toUpperCase().match(RE_BL);
+    // B/L: in the page -> else the page before it in the same file (คำร้อง page 2, page 2 of a long ATTACHED)
+    // -> else the file name (picture-only first page) -> else the page before it
+    pg.bl = m ? m[0] : pg.pi > 0 ? lastBl : fm ? fm[0] : lastBl;
     pg.ownBl = !!m;
     lastBl = pg.bl;
   }
@@ -631,7 +636,7 @@ async function fill(pdfs, xlsBytes, size, dates, ov) {
       .sort((a, b) => rank(pages[a]) - rank(pages[b]) || a - b)
       .forEach(j => {
         const key = pages[j].text.replace(/\s+/g, " ").trim();
-        if (seen.has(key)) { used.add(j); dropped++; return; }
+        if (key && seen.has(key)) { used.add(j); dropped++; return; }   // picture-only pages (no text) are never duplicates
         seen.add(key); put(j);
       });
     pages.forEach((q, j) => { if ((q.type === "open1" || q.type === "open2") && q.bl === pg.bl) put(j); });
