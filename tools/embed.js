@@ -88,7 +88,7 @@ document.write('<script src="auth.js"><\/script><script>HAL_AUTH.guard()<\/scrip
   // ---- ปุ่มลบไฟล์ ----
   document.addEventListener("DOMContentLoaded", () => {
     // เครื่องมือมีปุ่มของตัวเองแล้ว (DO: #clear, Change Status: #clearAll)
-    if (document.querySelector("#clear, #clearAll") || [...document.querySelectorAll("button")].some(b => ["ลบไฟล์", "Clear files"].includes(b.textContent.trim()))) return;
+    if (document.querySelector("#clear, #clearAll") || [...document.querySelectorAll("button")].some(b => ["ลบไฟล์", "Clear files", "Clear"].includes(b.textContent.trim()))) return;
     const run = document.querySelector("#run, #go");
     if (!run) return;
     const b = document.createElement("button");

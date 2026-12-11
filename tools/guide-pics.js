@@ -16,6 +16,7 @@
     "cut-bl": { w: 982, h: 670, marks: [[1,4.89,11.19,26.68,4.18],[2,4.89,25.13,90.22,5.07],[3,4.89,58.4,90.22,9.96],[4,4.89,45.27,44.5,5.82],[6,50.41,45.27,44.7,5.82]] },
     "bayplan": { w: 982, h: 595, marks: [[1,4.89,12.78,90.22,7.06],[2,4.89,32.95,90.22,7.06],[3,22.91,42.7,22.81,5.72],[4,4.89,74.68,8.59,6.22],[5,85.32,74.51,9.79,6.56]] },
     "sum-edi": { w: 982, h: 569, marks: [[1,4.99,14.94,43.33,7.38],[2,49.34,12.48,21.66,9.84],[3,4.99,32.34,29.33,5.98],[4,4.99,43.94,29.33,6.33],[5,72.02,8.61,22.99,5.98],[7,85.26,15.99,9.75,6.33]] },
+    "attached": { w: 982, h: 581, marks: [[1,10.73,7.75,29.74,5.85],[2,4.99,19.45,44.2,41.31],[3,4.99,61.79,44.2,12.91],[4,4.99,77.11,16.29,6.37],[5,22.3,77.11,11.9,6.37],[6,66.8,77.19,6.77,6.2]] },
     "icd": { w: 982, h: 248, marks: [[1,4.99,34.27,38.06,16.94],[2,44.07,36.69,19.03,14.52],[3,64.11,36.69,19.03,14.52],[4,84.16,19.76,10.85,13.71],[6,84.16,36.69,9.75,14.52]] },
     "do": { w: 982, h: 439, marks: [[1,4.99,26.42,56.03,9.57],[2,62.04,26.42,32.97,9.57],[3,4.99,43.51,27.5,9.57],[4,62.04,43.28,13.24,9.79],[5,76.29,44.87,8.16,8.2],[7,85.26,44.87,9.75,8.2]] }
   };
@@ -60,6 +61,14 @@
       ["กด <b>Process</b>", "Click <b>Process</b>"],
       ["ตรวจตารางและกล่องแจ้งเตือน ดูภาพเอกสารด้วย <b>Full view</b> แล้วกด <b>Download all</b> (SUM-EDI.pdf, SUMMARY.pdf, MF-….pdf, CNTRS.pdf)", "Check the table and the warning box, view pages with <b>Full view</b>, then click <b>Download all</b> (SUM-EDI.pdf, SUMMARY.pdf, MF-….pdf, CNTRS.pdf)"],
       ["กด <b>Clear files</b> เพื่อเริ่มงานใหม่", "Click <b>Clear files</b> to start a new job"]
+    ],
+    "attached": [
+      ["กรอก <b>VESSEL</b> และ <b>BL NO.</b> (จำไว้ให้ ครั้งหน้าเปิดมายังอยู่)", "Type <b>VESSEL</b> and <b>BL NO.</b> (remembered for next time)"],
+      ["วางข้อความ <b>SHIPPING MARK</b> / <b>DESCRIPTION</b> (คงการขึ้นบรรทัด · ช่องว่างไม่พิมพ์)", "Paste the <b>SHIPPING MARK</b> / <b>DESCRIPTION</b> text (line breaks kept · an empty box is not printed)"],
+      ["ใส่รูป (ถ้ามี): แคปจอ <code>Win+Shift+S</code> → คลิกแถบ 📷 → <code>Ctrl+V</code> · ลากไฟล์มาวาง · หรือ Choose file", "Add a picture (optional): screenshot <code>Win+Shift+S</code> → click the 📷 bar → <code>Ctrl+V</code> · drop a file · or Choose file"],
+      ["กด <b>PRINT ATTACHED</b> → หน้าต่างพิมพ์ A4 (ตั้ง Scale = Default / 100%)", "Click <b>PRINT ATTACHED</b> → A4 print window (set Scale = Default / 100%)"],
+      ["หรือกด <b>SAVE PDF</b> → <code>Attached &lt;BL NO.&gt;.pdf</code> ลงโฟลเดอร์ที่เลือก (ครั้งแรกให้เลือกโฟลเดอร์)", "Or click <b>SAVE PDF</b> → <code>Attached &lt;BL NO.&gt;.pdf</code> into the chosen folder (choose it the first time)"],
+      ["กด <b>Clear</b> เพื่อทำ B/L ถัดไป (VESSEL / BL NO. ยังอยู่)", "Click <b>Clear</b> for the next B/L (VESSEL / BL NO. stay)"]
     ],
     "icd": [
       ["ลากไฟล์ทั้งลำมาวางพร้อมกัน: <b>CLIS</b> (.txt 2 ไฟล์ + .xml) · <b>MMAN</b> (.txt + .xml) · <b>MF.xls</b> · <b>CNTRS.xls</b>", "Drop the whole-vessel files here together: <b>CLIS</b> (2 .txt + .xml) · <b>MMAN</b> (.txt + .xml) · <b>MF.xls</b> · <b>CNTRS.xls</b>"],

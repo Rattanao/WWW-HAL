@@ -153,7 +153,8 @@ const ICON = {
   ship:  '<path d="M3 17l2 4h14l2-4z"/><path d="M6 17V11h12v6M9 11V7h6v4M12 3v4"/>',
   sum:   '<path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/>',
   split: '<path d="M4 12h6l4-6h6M10 12l4 6h6"/><path d="M17 3l3 3-3 3M17 15l3 3-3 3"/>',
-  doc:   '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'
+  doc:   '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  clip:  '<path d="M16 7l-7.5 7.5a2 2 0 0 0 2.8 2.8L19 9.6a4 4 0 0 0-5.7-5.7L5.6 11.6a6 6 0 0 0 8.5 8.5L20 14"/>'
 };
 const GROUPS = [
   { name: "Document checks", tools: [
@@ -169,7 +170,8 @@ const GROUPS = [
     { id: "icd", title: "ICD DOC.", desc: "Split one SHED (LKB 0332 · BMT 0110 · SCT 0302) out of the vessel CLIS · MMAN · MF · CNTRS · REMARK BY TRAIN / TRUCK / BARGE", src: "tools/icd.html", guide: "tools/guide-icd-en.html", icon: "split" }
   ]},
   { name: "Delivery Order (D/O)", tools: [
-    { id: "do", title: "DO", desc: "Add DEM / power charge start dates and SPECIAL CONTAINER to the D/O (.pdf)", src: "tools/do-checkdem.html", guide: "tools/guide-do.html", icon: "doc" }
+    { id: "do", title: "DO", desc: "Add DEM / power charge start dates and SPECIAL CONTAINER to the D/O (.pdf)", src: "tools/do-checkdem.html", guide: "tools/guide-do.html", icon: "doc" },
+    { id: "attached", title: "ATTACHED SHEET", desc: "AS PER ATTACHED SHEET page for a B/L or D/O when the SHIPPING MARK / DESCRIPTION is too long · PRINT or SAVE PDF", src: "tools/attached.html", guide: "tools/guide-attached-en.html", icon: "clip" }
   ]}
 ];
 const TOOLS = GROUPS.flatMap(g => g.tools.map(t => ({ ...t, group: g.name })));

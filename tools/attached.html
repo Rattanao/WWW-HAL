@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATTACHED SHEET</title>
+<link rel="icon" href="assets/hal-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f3864;--navy-soft:#d9e1f2;--bg:#f3f5f9;--card:#fff;--text:#1d2433;--muted:#5b6474;--line:#d5dae3;--red:#c00000;--green:#1e7b34}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Sarabun",Tahoma,sans-serif;font-size:14px;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:#fff;padding:18px 16px}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .brand{background:#fff;border-radius:6px;padding:5px 10px;display:inline-flex;line-height:0;flex:0 0 auto}
+header .brand img{height:30px;width:auto;display:block}
+header h1{margin:0;font-size:22px;letter-spacing:1px}
+header p{margin:0;opacity:.8;font-size:13px}
+header .by{margin-left:auto;font-weight:700;font-size:13px;text-align:right;line-height:1.5;align-self:center}
+.wrap{max-width:1180px;margin:0 auto}
+main{padding:20px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 10px}
+.row label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:var(--navy)}
+input{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:6px}
+.atg{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0 14px}
+.box{flex:1 1 320px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.box>label{font-weight:700;font-size:14px;color:var(--navy)}
+textarea{font:400 13px 'Times New Roman',Times,serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+.drop{border:2px dashed #9aa8c3;border-radius:8px;padding:7px 10px;font-size:13px;color:var(--muted);outline:none;background:#fafbfd}
+.drop:focus,.drop.on{border-color:var(--navy);background:var(--navy-soft)}
+.drop b{color:var(--navy)}
+.drop button{padding:3px 10px;font-size:12.5px}
+.ths{display:flex;flex-wrap:wrap;gap:8px}.ths:not(:empty){margin-top:8px}
+.th{position:relative;display:inline-block}.th img{display:block;max-height:90px;max-width:180px;border:1px solid var(--line);border-radius:4px}
+.th button{position:absolute;top:-7px;right:-7px;padding:0 6px;border-radius:50%;line-height:18px;font-size:13px;color:var(--red);background:#fff;border:1px solid var(--line)}
+.act{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--navy);border-radius:8px;padding:8px 14px;cursor:pointer;background:#fff;color:var(--navy)}
+button:disabled{opacity:.5;cursor:wait}
+button.main{background:var(--navy);color:#fff}
+button.save{background:var(--green);border-color:var(--green);color:#fff}
+.dir{font-size:13px}.dir button{padding:3px 10px;font-size:12.5px}
+.st{font-size:13px;font-weight:700;color:var(--green)}
+.note{color:var(--muted);font-size:13px;flex-basis:100%;margin-top:4px}
+.guide{border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+.guide>summary{padding:10px 14px;font-weight:700;color:var(--navy);cursor:pointer}
+.guide ul{margin:0 0 10px;padding:0 16px 0 34px;line-height:1.75}
+.guide code{background:var(--navy-soft);color:var(--navy);padding:1px 6px;border-radius:4px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:24px}
+footer a{color:var(--navy)}
+</style><script src="embed.js"></script>
+</head><body>
+<!-- ATTACHED SHEET maker: type VESSEL, BL NO., SHIPPING MARK and DESCRIPTION (text and / or pictures), then print, or
+     save "Attached <BL NO.>.pdf" into the folder chosen with "Choose folder". Everything runs in this browser: nothing
+     is uploaded and no portal / SVMS data is read. VESSEL and BL NO. are remembered in this browser; text
+     and pictures are not kept. The chosen save folder is remembered in this browser. -->
+<header><div class="wrap"><span class="brand"><img src="assets/hal-logo-hd.png" alt="Heung A Line"></span><h1>ATTACHED SHEET</h1><p>Make the *AS PER ATTACHED SHEET* page (SHIPPING MARK / DESCRIPTION too long) · print or SAVE PDF</p><span class="by">Project by Ms. Rattana Mudlae<br>Position Import DOC.</span></div></header>
+<main class="wrap"><section class="card">
+<form class="row" onsubmit="atPrint();return false">
+<label>VESSEL<input id="at_v" size="34" placeholder="VESSEL NAME V.0000S" oninput="atKeep()"></label>
+<label>BL NO.<input id="at_b" size="20" placeholder="BL NUMBER" oninput="atKeep()"></label>
+</form>
+<div class="atg">
+<div class="box" data-k="m"><label for="at_m">SHIPPING MARK</label><textarea id="at_m" rows="14" spellcheck="false"></textarea>
+<div class="drop" tabindex="0" title="Click here, then press Ctrl+V">&#128247; Picture: click here and press <b>Ctrl+V</b> (screenshot Win+Shift+S) · drop a picture file · or
+<button type="button" class="pick">Choose file</button><input type="file" accept="image/*" multiple hidden><div class="ths"></div></div></div>
+<div class="box" data-k="d"><label for="at_d">DESCRIPTION</label><textarea id="at_d" rows="14" spellcheck="false"></textarea>
+<div class="drop" tabindex="0" title="Click here, then press Ctrl+V">&#128247; Picture: click here and press <b>Ctrl+V</b> (screenshot Win+Shift+S) · drop a picture file · or
+<button type="button" class="pick">Choose file</button><input type="file" accept="image/*" multiple hidden><div class="ths"></div></div></div>
+</div>
+<div class="act"><button type="button" class="main" onclick="atPrint()">&#128424; PRINT ATTACHED</button>
+<button type="button" class="save" id="at_save" onclick="atSave()" title="Save Attached <BL NO.>.pdf into the chosen folder">&#128190; SAVE PDF</button>
+<span class="dir">Save to: <b id="at_dir">(no folder chosen yet)</b> <button type="button" onclick="atPick()">Choose folder</button></span>
+<button type="button" onclick="atClear()" title="Clear SHIPPING MARK and DESCRIPTION (text and pictures) · VESSEL and BL NO. stay">Clear</button>
+<span class="st" id="at_st"></span>
+<span class="note">Only the filled boxes are printed · pictures print under that box's text · long text goes on to a new page (PAGE 1/2 …) · in the print window set Scale = Default / 100%.
+SAVE PDF saves <b>Attached &lt;BL NO.&gt;.pdf</b> into the chosen folder only (Chrome / Edge) · Clear empties SHIPPING MARK / DESCRIPTION (vessel and BL NO. are kept)</span></div>
+</section>
+<details class="guide"><summary>How to use</summary><ul>
+<li>Type <b>VESSEL</b> and <b>BL NO.</b> (remembered for next time · Clear does not remove them)</li>
+<li><b>Clear</b> empties SHIPPING MARK and DESCRIPTION (text and pictures) for the next B/L · VESSEL and BL NO. stay</li>
+<li>Paste the <b>SHIPPING MARK</b> / <b>DESCRIPTION</b> text (line breaks are kept) · an empty box is not printed</li>
+<li>Add a picture: screenshot <code>Win+Shift+S</code> → click the 📷 bar → <code>Ctrl+V</code> · drop a file · or Choose file · × removes a picture</li>
+<li><b>PRINT ATTACHED</b> → A4 print window (if pop-ups are blocked, allow pop-ups for this page)</li>
+<li><b>SAVE PDF</b> → <code>Attached &lt;BL NO.&gt;.pdf</code> into the chosen folder (choose the folder the first time · asks before replacing a file with the same name)</li>
+<li>Everything runs in the browser; no file or picture is uploaded</li>
+</ul></details>
+</main>
+<footer><a href="https://github.com/Rattanao/Attached">github.com/Rattanao/Attached</a> · Version 2026-12-11</footer>
+<script>
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(i){return document.getElementById(i)}
+function atStatus(s){$('at_st').textContent=s||''}
+// VESSEL and BL NO. are remembered in this browser (localStorage); shipping mark, description and pictures are not
+(function(){try{var v=localStorage.getItem('att_v'),b=localStorage.getItem('att_b');
+if(v!=null)$('at_v').value=v;if(b!=null)$('at_b').value=b}catch(e){}})();
+function atKeep(){try{localStorage.setItem('att_v',$('at_v').value);localStorage.setItem('att_b',$('at_b').value)}catch(e){}}
+// pictures per box, kept in memory only: {src (data URL), w, h (pixels)}
+var IM={m:[],d:[]};
+function atAdd(k,file){if(!file||!/^image\//.test(file.type))return;var r=new FileReader();
+r.onload=function(){var src=r.result,im=new Image();im.onload=function(){IM[k].push({src:src,w:im.naturalWidth,h:im.naturalHeight});atShow(k)};im.src=src};
+r.readAsDataURL(file)}
+function atShow(k){var z=document.querySelector('.box[data-k="'+k+'"] .ths');z.innerHTML='';
+IM[k].forEach(function(o,i){var s=document.createElement('span');s.className='th';
+s.innerHTML="<img alt='picture "+(i+1)+"'><button type='button' title='Remove this picture'>&times;</button>";
+s.querySelector('img').src=o.src;s.querySelector('button').onclick=function(){IM[k].splice(i,1);atShow(k)};z.appendChild(s)})}
+// paste: in the picture area any picture is taken; in the text box only a picture with no text
+// (copying cells from Excel puts text and a picture on the clipboard - that stays text)
+function atPaste(k,e,force){var it=e.clipboardData&&e.clipboardData.items;if(!it)return;var fs=[],txt=false;
+for(var i=0;i<it.length;i++){if(it[i].kind=='file'&&/^image\//.test(it[i].type))fs.push(it[i].getAsFile());else if(it[i].type=='text/plain')txt=true}
+if(fs.length&&(force||!txt)){e.preventDefault();fs.forEach(function(f){atAdd(k,f)})}}
+[].forEach.call(document.querySelectorAll('.box'),function(bx){var k=bx.getAttribute('data-k'),dz=bx.querySelector('.drop'),
+fi=bx.querySelector('input[type=file]'),hasImg=function(e){return [].some.call(e.dataTransfer.items||[],function(x){return x.kind=='file'&&/^image\//.test(x.type)})};
+bx.querySelector('textarea').addEventListener('paste',function(e){atPaste(k,e,false)});
+dz.addEventListener('paste',function(e){atPaste(k,e,true)});
+bx.querySelector('.pick').onclick=function(){fi.click()};
+fi.onchange=function(){[].forEach.call(fi.files,function(f){atAdd(k,f)});fi.value=''};
+bx.addEventListener('dragover',function(e){if(hasImg(e)){e.preventDefault();dz.classList.add('on')}});
+bx.addEventListener('dragleave',function(){dz.classList.remove('on')});
+bx.addEventListener('drop',function(e){dz.classList.remove('on');var fs=[].filter.call(e.dataTransfer.files||[],function(f){return /^image\//.test(f.type)});
+if(fs.length){e.preventDefault();fs.forEach(function(f){atAdd(k,f)})}})});
+// Clear empties SHIPPING MARK and DESCRIPTION (text and pictures) for the next B/L; VESSEL and BL NO. stay remembered
+function atClear(){$('at_m').value='';$('at_d').value='';IM.m=[];IM.d=[];atShow('m');atShow('d');atStatus('')}
+
+// ---------- the sheet ----------
+// drawn at 2x and shown at half size (transform), so a browser "minimum font size" setting cannot enlarge the text:
+// prints 11pt (VESSEL / BL NO. / PAGE), 9.7pt (headings), 9pt (text). ".fo" is the wrapper used for SAVE PDF.
+var CSS="@page{size:A4 portrait;margin:0}*{box-sizing:border-box}html,body,.fo{margin:0;background:#fff;color:#000}"+
+"body,.fo{font:700 22pt Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}"+
+".pg{position:relative;width:210mm;height:296mm;overflow:hidden;padding:15mm;display:flex;justify-content:center;page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto;break-after:auto}"+
+".bx{max-width:360mm;flex:none;transform:scale(.5);transform-origin:top center}"+
+".top{margin:0 auto 28mm;width:fit-content}.top .a{margin-bottom:10mm}.pn{position:absolute;top:15mm;right:15mm;transform:scale(.5);transform-origin:top right}.top table{border-collapse:collapse}.top td{padding:2mm 16mm 2mm 0;font-weight:700;vertical-align:top}"+
+".cols{display:flex;justify-content:center;gap:44mm}.c{min-width:110mm}"+
+".h{font:700 19.4pt 'Times New Roman',Times,serif;text-decoration:underline;margin-bottom:14mm}.t{font:400 18pt 'Times New Roman',Times,serif;white-space:pre-wrap;line-height:1.45}"+
+".t img{display:block;margin:0 0 6mm}.t .tx+img{margin-top:6mm}"+
+"@media screen{body{background:#eee}.pg{margin:10px auto;background:#fff}}";
+function atData(){var v=$('at_v').value.trim(),b=$('at_b').value.trim(),m=$('at_m').value.trimEnd(),d=$('at_d').value.trimEnd();
+// each column is a list of items: text lines (strings) then pictures (objects)
+var cols=[],add=function(h,t,im){var L=t.trim()?t.split('\n'):[];L=L.concat(im.map(function(o){return {src:o.src,w:o.w,h:o.h}}));if(L.length)cols.push([h,L])};
+add('SHIPPING MARK',m,IM.m);add('DESCRIPTION',d,IM.d);
+if(!cols.length){alert('Fill SHIPPING MARK or DESCRIPTION (text or picture) first.');return null}
+return {v:v,b:b,cols:cols}}
+function atDoc(D,b){D.open();D.write("<!doctype html><html><head><meta charset='utf-8'><title>ATTACHED "+esc(b)+"</title><style>"+CSS+"</style></head><body></body></html>");D.close()}
+function atWait(D){return Promise.all([].map.call(D.images,function(im){return im.decode?im.decode().catch(function(){}):0}))}
+// lays the sheet out as A4 pages in document D; returns the page elements
+function atLayout(D,x){var v=x.v,b=x.b,cols=x.cols,P=D.body;
+var mk=function(){var pg=D.createElement('div');pg.className='pg';
+pg.innerHTML="<span class='pn'></span><div class='bx'><div class='top'><div class='a'>*AS PER ATTACHED SHEET*</div><table><tr><td>VESSEL</td><td>"+esc(v)+"</td></tr><tr><td>BL NO.</td><td>"+esc(b)+"</td></tr></table></div>"+
+"<div class='cols'>"+cols.map(function(c){return "<div class='c'><div class='h'>"+c[0]+"</div><div class='t'></div></div>"}).join('')+"</div></div>";
+P.appendChild(pg);return pg};
+var over=function(pg){var r=pg.getBoundingClientRect(),x=pg.querySelector('.cols').getBoundingClientRect();return x.bottom>r.bottom-r.height*15/296+0.5};
+// put items into a column body: runs of text lines become one text block, each picture its own block
+var put=function(t,items){t.innerHTML='';var run=null;items.forEach(function(x){
+if(typeof x=='string'){if(run)run.textContent+='\n'+x;else{run=D.createElement('div');run.className='tx';run.textContent=x;t.appendChild(run)}}
+else{run=null;var im=D.createElement('img');im.src=x.src;im.style.width=x.dw+'px';im.style.height=x.dh+'px';t.appendChild(im)}})};
+var f=mk();
+// picture size (in the 2x drawing): as big as on screen, but never wider than its column or taller than one page's free space
+(function(){var r=f.getBoundingClientRect(),top=f.querySelector('.t').getBoundingClientRect().top,
+mH=(r.bottom-r.height*15/296-top)*2-60,mW=(cols.length>1?158:360)*96/25.4;
+cols.forEach(function(c){c[1].forEach(function(x){if(typeof x!='string'){var s=Math.min(2,mW/x.w,mH/x.h);x.dw=Math.floor(x.w*s);x.dh=Math.floor(x.h*s)}})})})();
+// first try everything on one page
+var ts=f.querySelectorAll('.t');cols.forEach(function(c,i){put(ts[i],c[1])});
+if(!over(f))return [f];
+var W=[].map.call(f.querySelectorAll('.c'),function(c){return c.getBoundingClientRect().width});P.removeChild(f);
+var pos=cols.map(function(){return 0}),pages=[];
+while(cols.some(function(c,i){return pos[i]<c[1].length})&&pages.length<200){var pg=mk(),cs=pg.querySelectorAll('.c');pages.push(pg);
+cols.forEach(function(c,i){var L=c[1],a=pos[i];cs[i].style.width=W[i]*2+'px';  // W was measured at half size
+if(a>0)while(a<L.length&&typeof L[a]=='string'&&!L[a].trim())a++;  // no blank lines at the top of a new page
+if(a>=L.length){cs[i].style.visibility='hidden';pos[i]=a;return}
+var t=cs[i].querySelector('.t'),k=a;
+while(k<L.length){put(t,L.slice(a,k+1));if(k>a&&over(pg)){put(t,L.slice(a,k));break}k++}
+pos[i]=k})}
+if(pages.length>1)pages.forEach(function(pg,n){pg.querySelector('.pn').textContent='PAGE '+(n+1)+'/'+pages.length});
+return pages}
+
+function atPrint(){var x=atData();if(!x)return;
+var w=window.open('','_blank');if(!w){alert('Allow pop-ups for this page to print.');return}
+atDoc(w.document,x.b);atLayout(w.document,x);
+atWait(w.document).then(function(){setTimeout(function(){w.focus();w.print()},300)})}
+
+// ---------- SAVE PDF: only into the folder chosen with "Choose folder" (remembered in this browser) ----------
+var DIR=null;
+function idb(){return new Promise(function(ok,no){var r=indexedDB.open('attached-sheet',1);
+r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}})}
+function idbGet(k){return idb().then(function(db){return new Promise(function(ok){var q=db.transaction('kv').objectStore('kv').get(k);
+q.onsuccess=function(){ok(q.result)};q.onerror=function(){ok(null)}})})}
+function idbSet(k,v){return idb().then(function(db){db.transaction('kv','readwrite').objectStore('kv').put(v,k)}).catch(function(){})}
+function atShowDir(){$('at_dir').textContent=DIR?DIR.name:'(no folder chosen yet)'}
+idbGet('dir').then(function(d){if(d){DIR=d;atShowDir()}}).catch(function(){});
+async function atPick(){if(!window.showDirectoryPicker){alert('SAVE PDF needs Google Chrome or Microsoft Edge.');return null}
+try{DIR=await window.showDirectoryPicker({id:'attached-sheet',mode:'readwrite'})}catch(e){return null}
+idbSet('dir',DIR);atShowDir();return DIR}
+async function atFolder(){if(DIR){try{var p=await DIR.queryPermission({mode:'readwrite'});
+if(p!='granted')p=await DIR.requestPermission({mode:'readwrite'});if(p=='granted')return DIR}catch(e){}}
+return atPick()}
+// one page -> picture (2.5x = 240 dpi), RGB, zlib-compressed for the PDF
+async function atRaster(pg){var S=2.5,W=pg.offsetWidth,H=pg.offsetHeight,xml=new XMLSerializer().serializeToString(pg),
+css=(CSS+'.fo .pg{margin:0}').replace(/&/g,'&amp;').replace(/</g,'&lt;'),
+svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W*S+'" height="'+H*S+'" viewBox="0 0 '+W+' '+H+'"><foreignObject x="0" y="0" width="'+W+'" height="'+H+'">'+
+'<div xmlns="http://www.w3.org/1999/xhtml" class="fo" style="width:'+W+'px;height:'+H+'px"><style>'+css+'</style>'+xml+'</div></foreignObject></svg>';
+var im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();
+var cw=Math.round(W*S),ch=Math.round(H*S),c=document.createElement('canvas');c.width=cw;c.height=ch;
+var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);g.drawImage(im,0,0,cw,ch);
+var px=g.getImageData(0,0,cw,ch).data,rgb=new Uint8Array(cw*ch*3);
+for(var i=0,j=0;i<px.length;i+=4){rgb[j++]=px[i];rgb[j++]=px[i+1];rgb[j++]=px[i+2]}
+var z=new Uint8Array(await new Response(new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+return {w:cw,h:ch,z:z}}
+// minimal PDF: one A4 page per picture, picture across the full width from the top
+function atPdf(imgs){var parts=[],off=0,xr=[],en=new TextEncoder(),
+put=function(s){var u=typeof s=='string'?en.encode(s):s;parts.push(u);off+=u.length},
+obj=function(n,body){xr[n]=off;put(n+' 0 obj\n');body();put('\nendobj\n')},PW=595.28,PH=841.89,N=3+imgs.length*3;
+put(new Uint8Array([37,80,68,70,45,49,46,52,10,37,226,227,207,211,10]));  // %PDF-1.4 + binary marker
+obj(1,function(){put('<</Type/Catalog/Pages 2 0 R>>')});
+obj(2,function(){put('<</Type/Pages/Kids['+imgs.map(function(_,i){return (3+i*3)+' 0 R'}).join(' ')+']/Count '+imgs.length+'>>')});
+imgs.forEach(function(m,i){var p=3+i*3,h=PW*m.h/m.w,cs='q '+PW+' 0 0 '+h.toFixed(2)+' 0 '+(PH-h).toFixed(2)+' cm /Im0 Do Q';
+obj(p,function(){put('<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+PW+' '+PH+']/Resources<</XObject<</Im0 '+(p+2)+' 0 R>>>>/Contents '+(p+1)+' 0 R>>')});
+obj(p+1,function(){put('<</Length '+cs.length+'>>stream\n'+cs+'\nendstream')});
+obj(p+2,function(){put('<</Type/XObject/Subtype/Image/Width '+m.w+'/Height '+m.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/FlateDecode/Length '+m.z.length+'>>stream\n');put(m.z);put('\nendstream')})});
+var x=off,t='xref\n0 '+N+'\n0000000000 65535 f \n';for(var n=1;n<N;n++)t+=String(xr[n]).padStart(10,'0')+' 00000 n \n';
+put(t+'trailer\n<</Size '+N+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF\n');
+return new Blob(parts,{type:'application/pdf'})}
+async function atSave(){var x=atData();if(!x)return;
+if(!x.b){alert('Fill BL NO. first (the file is named Attached <BL NO.>.pdf).');$('at_b').focus();return}
+if(!window.showDirectoryPicker){alert('SAVE PDF needs Google Chrome or Microsoft Edge.');return}
+var d=await atFolder();if(!d){atStatus('Not saved: no folder chosen.');return}
+var name=('Attached '+x.b).replace(/[\\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()+'.pdf',ex=false;
+try{await d.getFileHandle(name);ex=true}catch(e){}
+if(ex&&!confirm(name+' is already in folder "'+d.name+'". Replace it?')){atStatus('Not saved.');return}
+var bt=$('at_save'),fr=document.createElement('iframe');bt.disabled=true;atStatus('Saving '+name+' ...');
+fr.style.cssText='position:fixed;left:-10000px;top:0;width:900px;height:1200px;border:0';document.body.appendChild(fr);
+try{var D=fr.contentDocument;atDoc(D,x.b);var pages=atLayout(D,x);await atWait(D);var imgs=[];
+for(var i=0;i<pages.length;i++)imgs.push(await atRaster(pages[i]));
+var fh=await d.getFileHandle(name,{create:true}),ws=await fh.createWritable();await ws.write(atPdf(imgs));await ws.close();
+atStatus('✔ Saved '+name+' ('+pages.length+' page'+(pages.length>1?'s':'')+') in folder "'+d.name+'"')}
+catch(e){atStatus('');alert('Could not save the PDF: '+(e&&e.message||e))}
+finally{fr.remove();bt.disabled=false}}
+</script>
+</body></html>
