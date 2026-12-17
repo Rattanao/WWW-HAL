@@ -2,6 +2,7 @@
 //  1. แสดงในเว็บรวม: ซ่อนหัว/ท้ายของเครื่องมือ ใช้ธีมสว่าง
 //  2. ปุ่ม "ลบไฟล์" ข้างปุ่มประมวลผล สำหรับเครื่องมือที่ยังไม่มี
 //  3. ตรวจการเข้าสู่ระบบ (auth.js) เมื่อเว็บถูกล็อค
+//  4. ปุ่ม Download / Save อยู่ซ้ายสุดของแถว เป็นปุ่มนูนสามมิติ
 
 // โหลดแบบ synchronous ระหว่างอ่าน <head> เพื่อให้ตรวจก่อนหน้าเครื่องมือแสดง
 document.write('<script src="auth.js"><\/script><script>HAL_AUTH.guard()<\/script>');
@@ -23,6 +24,19 @@ document.write('<script src="auth.js"><\/script><script>HAL_AUTH.guard()<\/scrip
     button.x-clear { font: inherit; font-weight: 600; font-size: 15px; padding: 10px 18px; border-radius: 6px; cursor: pointer;
       background: #fff !important; color: var(--navy, #1f3f94) !important; border: 1px solid var(--navy, #1f3f94) !important; white-space: nowrap; }
     button.x-clear:hover { background: #eef2fb !important; }
+    /* ปุ่ม Download / Save: ปุ่มนูนสามมิติสีเขียว กดแล้วยุบลง (ผู้ใช้ 2026-12-17) */
+    html.embedded button.x-dl { background: linear-gradient(180deg, #43b85c 0%, #2a8c40 55%, #1f7333 100%) !important; color: #fff !important;
+      border: 1px solid #165c27 !important; border-radius: 9px !important; font-weight: 700 !important; letter-spacing: .2px;
+      text-shadow: 0 1px 1px rgba(0,0,0,.35); cursor: pointer; position: relative; top: 0; margin-bottom: 5px;
+      box-shadow: 0 5px 0 #11461e, 0 8px 12px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.12) !important;
+      transition: top .07s, box-shadow .07s, filter .15s; }
+    html.embedded button.x-dl:hover:not(:disabled) { filter: brightness(1.08); top: -1px;
+      box-shadow: 0 6px 0 #11461e, 0 10px 14px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.12) !important; }
+    html.embedded button.x-dl:active:not(:disabled) { top: 5px;
+      box-shadow: 0 0 0 #11461e, 0 2px 4px rgba(0,0,0,.3), inset 0 2px 3px rgba(0,0,0,.25) !important; }
+    html.embedded button.x-dl:disabled { background: linear-gradient(180deg, #d5d9d6, #b9bfbb) !important; color: #6b726d !important;
+      border-color: #9aa19c !important; text-shadow: none; cursor: not-allowed; box-shadow: 0 5px 0 #8c938e, 0 6px 8px rgba(0,0,0,.15) !important; }
+    html.embedded .x-dl-left { justify-content: flex-start !important; gap: 14px; }
 
     /* ตัวหนังสือเล็กลง ให้ดูไม่รก (ทุกเครื่องมือในเว็บรวม) */
     [hidden] { display: none !important; }   /* e.g. Bayplan .job { display: flex } would show an empty "Job file" */
@@ -105,6 +119,17 @@ document.write('<script src="auth.js"><\/script><script>HAL_AUTH.guard()<\/scrip
       wrap.className = "x-btns";
       run.replaceWith(wrap);
       wrap.append(run, b);
+    }
+  });
+
+  // ---- ปุ่ม Download / Save: ย้ายไปซ้ายสุดของแถว (ถ้าแถวมีหัวข้อ ให้อยู่ถัดจากหัวข้อ) ----
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!root.classList.contains("embedded")) return;
+    const dl = [...document.querySelectorAll("button")].filter(b => /^\W*(download|save)\b/i.test(b.textContent.trim()));
+    for (const b of dl.reverse()) {          // ย้อนหลัง เพื่อให้ปุ่มในแถวเดียวกันเรียงเหมือนเดิม
+      b.classList.add("x-dl");
+      const row = b.parentElement, head = row.querySelector(":scope > h1, :scope > h2, :scope > h3");
+      if (head) { head.after(b); row.classList.add("x-dl-left"); } else row.prepend(b);
     }
   });
 })();
