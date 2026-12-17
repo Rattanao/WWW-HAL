@@ -1,10 +1,9 @@
 # Auto-sync: copies every tool from its source repo (build/sync.js) and publishes the site.
-# Runs every hour at minute 17 (user, 2026-12-17; cron is UTC, Thailand is UTC+7 so minute 17 is the same), and on demand from the Actions tab (Run workflow).
+# Automatic schedule turned off (user, 2026-12-17): the site is updated when the user asks ("อัปเดท …"),
+# or on demand from the Actions tab (Run workflow).
 name: Sync tools
 
 on:
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
