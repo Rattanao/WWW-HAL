@@ -1,9 +1,10 @@
 # Auto-sync: copies every tool from its source repo (build/sync.js) and publishes the site.
-# Automatic schedule turned off (user, 2026-12-17): the site is updated when the user asks ("อัปเดท …"),
-# or on demand from the Actions tab (Run workflow).
+# Runs every 30 minutes (user, 2026-12-17; GitHub may run it late or skip runs), and on demand from the Actions tab (Run workflow).
 name: Sync tools
 
 on:
+  schedule:
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
