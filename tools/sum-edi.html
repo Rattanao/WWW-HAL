@@ -47,6 +47,14 @@
   .btns .wide { grid-column: 1 / -1; }
   .rules { font-size: 12.5px; color: var(--muted); margin: 12px 0 0; line-height: 1.6; }
   .rules code { background: var(--navy-soft); color: var(--navy); padding: 1px 6px; border-radius: 4px; }
+  .guide { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 14px; }
+  .guide > summary { padding: 10px 14px; font-weight: 700; color: var(--navy); cursor: pointer; }
+  .guide details { border-top: 1px solid var(--line); }
+  .guide details > summary { padding: 9px 14px 9px 26px; cursor: pointer; font-weight: 600; color: var(--text); }
+  .guide details[open] > summary { background: var(--navy-soft); color: var(--navy); }
+  .guide ul { margin: 6px 0 10px; padding: 0 16px 0 46px; line-height: 1.7; color: var(--text); }
+  .guide code { background: var(--navy-soft); color: var(--navy); padding: 1px 6px; border-radius: 4px; }
+  .guide .hint { margin: 0; padding: 9px 14px; border-top: 1px solid var(--line); color: var(--red); font-weight: 600; }
   .msg { color: var(--red); font-weight: 600; margin-top: 10px; white-space: pre-line; }
   .info { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
   .info div { padding: 6px 12px; font-size: 13px; border-right: 1px solid var(--line); }
@@ -129,21 +137,38 @@
       <div><label class="t" for="gate">LATKRABANG GATE <small>SUMMARY · MF-LKR · CNTRS</small></label>
         <select id="gate"><option value="2">2 — LATKRABANG (ESCO GATE 2)</option><option value="8">8 — LATKRABANG (TIFFA GATE 8)</option></select></div>
     </div>
-    <p class="rules">
-      Split by <b>DELIVERY</b> from CNTRS (<code>Port Of Delivery</code> and SHED NUMBER):
-      <code>0332</code> = THLKR · <code>0110</code> = THBMT · <code>0302</code> = THSCT · <code>0122</code> = THBKK · others = THLCH (or THBKK if the vessel discharges at BANGKOK) ·
-      <b>MYANMAR / LAOS / MALAYSIA / CHINA / CAMBODIA</b> = <code>CARGO MOVEMENT (7-TRANSIT)</code> by country code ·
-      <b>TRANSHIPMENT</b> = CARGO MOVEMENT TRANSHIPMENT · <b>EMPTY</b> = HEUNG A empty containers (4=MTY) · only groups with data are shown<br>
-      <b>SOC containers</b> = other owners' containers in CNTRS but not in the MF, grouped by owner (CONSIGNEE) and size, and included in the <b>GRAND TOTAL</b> ·
-      Container size from CNTRS (without it, from the code <code>22G0</code> = 20' · <code>45G0</code> = 40')<br>
-      MF in Excel → <b>MF-LCH.pdf / MF-LKR.pdf / …</b> split by DELIVERY, with the SUMMARY page as the cover (red shed note on every page) ·
-      CNTRS in Excel → <b>CNTRS.pdf</b> split by DELIVERY from the SHED NUMBER (0332 = THLKR /GATE n …), with SOC containers separate<br>
-      Name / position / phone are remembered in this browser (each person can set their own) ·
-      <b>Rule checks</b> (MF / CNTRS in Excel): SHED (DG = 2826 · LAOS to BKK = 0124 · USED ENGINE to BKK = 0126 · MF SHED matches CNTRS) ·
-      destination country · CARGO MOVEMENT (TRANSHIPMENT = 3 · TRANSIT = 7) · TAX ID = NOTIFY · MF DG and container size match CNTRS · DG containers in CNTRS are in 2826 —
-      anything found is shown in a warning box under the table (the documents are still made)<br>
-      Files are processed in your browser only and are never uploaded
-    </p>
+    <details class="guide">
+      <summary>📖 Guide / check rules (click to open)</summary>
+      <details><summary>1. Split by DELIVERY</summary><ul>
+        <li>Split by <b>DELIVERY</b> from CNTRS (<code>Port Of Delivery</code> and SHED NUMBER)</li>
+        <li><code>0332</code> = THLKR · <code>0110</code> = THBMT · <code>0302</code> = THSCT · <code>0122</code> = THBKK</li>
+        <li>Others = THLCH (or THBKK if the vessel discharges at BANGKOK)</li>
+        <li><b>MYANMAR / LAOS / MALAYSIA / CHINA / CAMBODIA</b> = <code>CARGO MOVEMENT (7-TRANSIT)</code> by country code</li>
+        <li><b>TRANSHIPMENT</b> = CARGO MOVEMENT TRANSHIPMENT</li>
+        <li><b>EMPTY</b> = HEUNG A empty containers (4=MTY)</li>
+        <li>Only groups with data are shown</li>
+      </ul></details>
+      <details><summary>2. SOC containers</summary><ul>
+        <li><b>SOC containers</b> = other owners' containers in CNTRS but not in the MF</li>
+        <li>Grouped by owner (CONSIGNEE) and size, and included in the <b>GRAND TOTAL</b></li>
+        <li>Container size from CNTRS (without it, from the code <code>22G0</code> = 20' · <code>45G0</code> = 40')</li>
+      </ul></details>
+      <details><summary>3. Files you get</summary><ul>
+        <li>MF in Excel → <b>MF-LCH.pdf / MF-LKR.pdf / …</b> split by DELIVERY, with the SUMMARY page as the cover (red shed note on every page)</li>
+        <li>CNTRS in Excel → <b>CNTRS.pdf</b> split by DELIVERY from the SHED NUMBER (0332 = THLKR /GATE n …), with SOC containers separate</li>
+        <li>Name / position / phone are remembered in this browser (each person can set their own)</li>
+      </ul></details>
+      <details><summary>4. Rule checks (MF / CNTRS in Excel)</summary><ul>
+        <li>SHED: DG = 2826 · LAOS to BKK = 0124 · USED ENGINE to BKK = 0126 · MF SHED matches CNTRS</li>
+        <li>Destination country</li>
+        <li>CARGO MOVEMENT (TRANSHIPMENT = 3 · TRANSIT = 7)</li>
+        <li>TAX ID = NOTIFY</li>
+        <li>MF DG and container size match CNTRS</li>
+        <li>DG containers in CNTRS are in 2826</li>
+        <li>Anything found is shown in a warning box under the table (the documents are still made)</li>
+      </ul></details>
+      <p class="hint">Files are processed in your browser only and are never uploaded</p>
+    </details>
     <div class="msg" id="msg"></div>
   </section>
 

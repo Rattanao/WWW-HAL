@@ -47,6 +47,14 @@
   .file .x { cursor: pointer; border: 0; background: #eef0f5; color: var(--muted); border-radius: 50%; width: 22px; height: 22px; padding: 0; font-size: 13px; line-height: 22px; }
   .rules { font-size: 14px; color: var(--muted); margin: 14px 0 0; line-height: 1.7; }
   .rules code { background: var(--navy-soft); color: var(--navy); padding: 1px 6px; border-radius: 4px; }
+  .guide { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 14px; }
+  .guide > summary { padding: 10px 14px; font-weight: 700; color: var(--navy); cursor: pointer; }
+  .guide details { border-top: 1px solid var(--line); }
+  .guide details > summary { padding: 9px 14px 9px 26px; cursor: pointer; font-weight: 600; color: var(--text); }
+  .guide details[open] > summary { background: var(--navy-soft); color: var(--navy); }
+  .guide ul { margin: 6px 0 10px; padding: 0 16px 0 46px; line-height: 1.7; color: var(--text); }
+  .guide code { background: var(--navy-soft); color: var(--navy); padding: 1px 6px; border-radius: 4px; }
+  .guide .hint { margin: 0; padding: 9px 14px; border-top: 1px solid var(--line); color: var(--red); font-weight: 600; }
   .msg { color: var(--red); font-weight: 600; margin-top: 10px; white-space: pre-line; }
   .info { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
   .info div { padding: 8px 14px; border-right: 1px solid var(--line); }
@@ -103,13 +111,25 @@
       </div>
       <button id="run" disabled>Check</button>
     </div>
-    <p class="rules">
-      File types are detected from their content (any file name works). You can add several CNTRS files, e.g. BMT / LCH / LKR ·
-      <b>SHED</b> locked: DG <code>2826</code>, THBMT <code>0110</code>, THLKR general <code>0332</code> ·
-      <b>REMARK</b>: BMT=<code>BY BARGE</code>, SCT=<code>BY TRUCK</code>, LKR=<code>BY TRUCK</code> (reefer/DG), otherwise <code>BY TRAIN</code> ·
-      Reefers (xxRx) must have <code>VENT</code> · Every PORT is checked except BKK, UCT<br>
-      Files are processed in your browser only and are never uploaded
-    </p>
+    <details class="guide">
+      <summary>📖 Guide / check rules (click to open)</summary>
+      <details><summary>1. Files to add</summary><ul>
+        <li>File types are detected from their content (any file name works)</li>
+        <li>You can add several CNTRS files, e.g. BMT / LCH / LKR</li>
+      </ul></details>
+      <details><summary>2. Locked SHED</summary><ul>
+        <li>DG <code>2826</code> · THBMT <code>0110</code> · THLKR general <code>0332</code></li>
+      </ul></details>
+      <details><summary>3. REMARK</summary><ul>
+        <li>BMT = <code>BY BARGE</code> · SCT = <code>BY TRUCK</code></li>
+        <li>LKR = <code>BY TRUCK</code> (reefer/DG), otherwise <code>BY TRAIN</code></li>
+      </ul></details>
+      <details><summary>4. Reefers and ports checked</summary><ul>
+        <li>Reefers (xxRx) must have <code>VENT</code></li>
+        <li>Every PORT is checked except BKK, UCT</li>
+      </ul></details>
+      <p class="hint">Files are processed in your browser only and are never uploaded</p>
+    </details>
     <div class="msg" id="msg"></div>
   </section>
 

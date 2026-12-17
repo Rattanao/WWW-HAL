@@ -84,6 +84,14 @@ button:focus-visible, .drop:focus-visible { outline: 2px solid var(--navy-text);
 .n.ok { color: var(--ok); } .n.warn { color: var(--warn); }
 .msg { color: var(--ok); font-weight: 600; }
 .note { margin: 14px 0 10px; font-size: 14px; color: var(--muted); }
+.guide { margin-top: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); font-size: 14px; }
+.guide > summary { padding: 10px 14px; font-weight: 700; color: var(--navy-text); cursor: pointer; }
+.guide details { border-top: 1px solid var(--line); }
+.guide details > summary { padding: 9px 14px 9px 26px; cursor: pointer; font-weight: 600; color: var(--text); }
+.guide details[open] > summary { background: rgba(44,79,124,.13); color: var(--navy-text); }
+.guide ul { margin: 6px 0 10px; padding: 0 16px 0 46px; line-height: 1.7; color: var(--text); }
+.guide code { background: rgba(44,79,124,.13); color: var(--navy-text); padding: 1px 6px; border-radius: 4px; }
+.guide .hint { margin: 0; padding: 9px 14px; border-top: 1px solid var(--line); color: #c62828; font-weight: 600; }
 .out { overflow: auto; border: 1px solid var(--line); border-radius: 6px; max-height: 60vh; background: var(--input-bg); }
 pre { margin: 0; padding: 10px 12px; font: 12.5px/1.2 "IBM Plex Mono", monospace; white-space: pre; }
 mark { background: var(--hit); color: inherit; }
@@ -112,7 +120,15 @@ mark { background: var(--hit); color: inherit; }
       <label class="fld-lb" for="agents">Agents changed to HUL</label>
       <input type="text" id="agents" value="HAL,HAC,HAS,HUL" autocomplete="off" spellcheck="false">
     </div>
-    <p class="note">HAL / HAC / HAS → HUL · reefers (RF / 22RE / 45RE) TEMP loses one digit (-250C → -25C), also on containers already HUL · the line ***Refer to the following remark. / IMDG and below stay unchanged · processed in your browser, no file is uploaded</p>
+    <details class="guide">
+      <summary>📖 Guide / check rules (click to open)</summary>
+      <details><summary>1. What is changed</summary><ul>
+        <li>HAL / HAC / HAS → HUL</li>
+        <li>Reefers (RF / 22RE / 45RE): TEMP loses one digit (-250C → -25C), also on containers already HUL</li>
+        <li>The line ***Refer to the following remark. / IMDG and below stay unchanged</li>
+      </ul></details>
+      <p class="hint">Processed in your browser, no file is uploaded</p>
+    </details>
   </div>
 
   <div class="card">

@@ -42,7 +42,10 @@ button.save{background:var(--green);border-color:var(--green);color:#fff}
 .note{color:var(--muted);font-size:13px;flex-basis:100%;margin-top:4px}
 .guide{border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
 .guide>summary{padding:10px 14px;font-weight:700;color:var(--navy);cursor:pointer}
-.guide ul{margin:0 0 10px;padding:0 16px 0 34px;line-height:1.75}
+.guide ul{margin:6px 0 10px;padding:0 16px 0 46px;line-height:1.75}
+.guide details{border-top:1px solid var(--line)}
+.guide details>summary{padding:9px 14px 9px 26px;cursor:pointer;font-weight:600}
+.guide details[open]>summary{background:var(--navy-soft);color:var(--navy)}
 .guide code{background:var(--navy-soft);color:var(--navy);padding:1px 6px;border-radius:4px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:24px}
 footer a{color:var(--navy)}
@@ -69,11 +72,10 @@ footer a{color:var(--navy)}
 <div class="act"><button type="button" class="main" onclick="atPrint()">&#128424; PRINT ATTACHED</button>
 <button type="button" class="save" id="at_save" onclick="atSave()" title="Save Attached <BL NO.>.pdf - choose where in the Save window">&#128190; SAVE PDF</button>
 <button type="button" onclick="atClear()" title="Clear SHIPPING MARK and DESCRIPTION (text and pictures) · VESSEL and BL NO. stay">Clear</button>
-<span class="st" id="at_st"></span>
-<span class="note">Only the filled boxes are printed · pictures print under that box's text · long text goes on to a new page (PAGE 1/2 …) · in the print window set Scale = Default / 100%.
-SAVE PDF opens a Save window every time to choose where <b>Attached &lt;BL NO.&gt;.pdf</b> goes (Chrome / Edge) · Clear empties SHIPPING MARK / DESCRIPTION (vessel and BL NO. are kept)</span></div>
+<span class="st" id="at_st"></span></div>
 </section>
-<details class="guide"><summary>How to use</summary><ul>
+<details class="guide"><summary>📖 Guide / check rules (click to open)</summary>
+<details><summary>1. How to use</summary><ul>
 <li>Type <b>VESSEL</b> and <b>BL NO.</b> (remembered for next time · Clear does not remove them)</li>
 <li><b>Clear</b> empties SHIPPING MARK and DESCRIPTION (text and pictures) for the next B/L · VESSEL and BL NO. stay</li>
 <li>Paste the <b>SHIPPING MARK</b> / <b>DESCRIPTION</b> text (line breaks are kept) · an empty box is not printed</li>
@@ -82,6 +84,14 @@ SAVE PDF opens a Save window every time to choose where <b>Attached &lt;BL NO.&g
 <li><b>SAVE PDF</b> → <code>Attached &lt;BL NO.&gt;.pdf</code> → a Save window opens every time: choose the folder and click Save (file name filled in · opens at the last folder · Windows asks before replacing a file with the same name)</li>
 <li>Everything runs in the browser; no file or picture is uploaded</li>
 </ul></details>
+<details><summary>2. Printing / SAVE PDF</summary><ul>
+<li>Only the filled boxes are printed</li>
+<li>Pictures print under that box's text</li>
+<li>Long text goes on to a new page (PAGE 1/2 …)</li>
+<li>In the print window set Scale = Default / 100%</li>
+<li>The SAVE PDF Save window works in Chrome / Edge</li>
+</ul></details>
+</details>
 </main>
 <footer><a href="https://github.com/Rattanao/Attached">github.com/Rattanao/Attached</a> · Version 2026-12-11</footer>
 <script>
