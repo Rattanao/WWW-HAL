@@ -31,7 +31,10 @@ textarea{font:400 13px 'Times New Roman',Times,serif;padding:6px 8px;border:1px 
 .drop button{padding:3px 10px;font-size:12.5px}
 .ths{display:flex;flex-wrap:wrap;gap:8px}.ths:not(:empty){margin-top:8px}
 .th{position:relative;display:inline-block}.th img{display:block;max-height:90px;max-width:180px;border:1px solid var(--line);border-radius:4px}
-.th button{position:absolute;top:-7px;right:-7px;padding:0 6px;border-radius:50%;line-height:18px;font-size:13px;color:var(--red);background:#fff;border:1px solid var(--line)}
+.th .rm{position:absolute;top:-7px;right:-7px;padding:0 6px;border-radius:50%;line-height:18px;font-size:13px;color:var(--red);background:#fff;border:1px solid var(--line)}
+.th .md{display:flex;margin-top:4px}.th .md button{flex:1;padding:1px 6px;font-size:11.5px;border-radius:0;border-color:#9aa8c3;color:var(--navy);background:#fff}
+.th .md button+button{border-left:0}.th .md button:first-child{border-radius:5px 0 0 5px}.th .md button:last-child{border-radius:0 5px 5px 0}
+.th .md button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .act{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--navy);border-radius:8px;padding:8px 14px;cursor:pointer;background:#fff;color:var(--navy)}
 button:disabled{opacity:.5;cursor:wait}
@@ -80,6 +83,7 @@ footer a{color:var(--navy)}
 <li><b>Clear</b> empties SHIPPING MARK and DESCRIPTION (text and pictures) for the next B/L · VESSEL and BL NO. stay</li>
 <li>Paste the <b>SHIPPING MARK</b> / <b>DESCRIPTION</b> text (line breaks are kept) · an empty box is not printed</li>
 <li>Add a picture: screenshot <code>PRT SC</code> → click the 📷 bar → <code>Ctrl+V</code> · drop a file · or Choose file · × removes a picture</li>
+<li>รูปจาง ตัวหนังสือไม่ชัด: ใต้รูปเลือก <b>Original</b> (ตามต้นฉบับ) · <b>Darker</b> (ค่าเริ่มต้น คมขึ้น ตัวหนังสือเข้มขึ้น) · <b>B/W</b> (ดำบนขาว เข้มที่สุด สำหรับรูปจางมาก) · รูปเล็กถูกขยายละเอียดขึ้น 3 เท่า ขนาดบนกระดาษเท่าเดิม</li>
 <li><b>PRINT ATTACHED</b> → A4 print window (if pop-ups are blocked, allow pop-ups for this page)</li>
 <li><b>SAVE PDF</b> → <code>Attached &lt;BL NO.&gt;.pdf</code> → a Save window opens every time: choose the folder and click Save (file name filled in · opens at the last folder · Windows asks before replacing a file with the same name)</li>
 <li>Everything runs in the browser; no file or picture is uploaded</li>
@@ -93,7 +97,7 @@ footer a{color:var(--navy)}
 </ul></details>
 </details>
 </main>
-<footer><a href="https://github.com/Rattanao/Attached">github.com/Rattanao/Attached</a> · Version 2026-12-11</footer>
+<footer><a href="https://github.com/Rattanao/Attached">github.com/Rattanao/Attached</a> · Version 2026-12-18</footer>
 <script>
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function $(i){return document.getElementById(i)}
@@ -102,15 +106,41 @@ function atStatus(s){$('at_st').textContent=s||''}
 (function(){try{var v=localStorage.getItem('att_v'),b=localStorage.getItem('att_b');
 if(v!=null)$('at_v').value=v;if(b!=null)$('at_b').value=b}catch(e){}})();
 function atKeep(){try{localStorage.setItem('att_v',$('at_v').value);localStorage.setItem('att_b',$('at_b').value)}catch(e){}}
-// pictures per box, kept in memory only: {src (data URL), w, h (pixels)}
-var IM={m:[],d:[]};
+// pictures per box, kept in memory only: {src (original data URL), w, h (pixels), mode, cur (picture printed), pr (made versions)}
+var IM={m:[],d:[]},MODES=[['orig','Original','As pasted'],['dark','Darker','Sharper, darker text (for faint pictures)'],['bw','B/W','Black text on white: the strongest, for very faint text']];
+// make a faint picture print clearly: enlarged up to 3x (smooth), sharpened, then the text darkened (Darker) or made pure
+// black on white (B/W). Size on the sheet stays the same; only the dots get finer and the text darker.
+function atEnh(o,mode){if(mode=='orig')return Promise.resolve(o.src);if(o.pr[mode])return Promise.resolve(o.pr[mode]);
+return new Promise(function(ok){var im=new Image();im.onload=function(){
+var k=Math.max(1,Math.min(3,Math.floor(3000/Math.max(o.w,o.h)))),W=o.w*k,H=o.h*k,c=document.createElement('canvas');c.width=W;c.height=H;
+var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(im,0,0,W,H);
+var b=document.createElement('canvas');b.width=W;b.height=H;var bg=b.getContext('2d');bg.filter='blur('+(0.7*k)+'px)';bg.drawImage(c,0,0);
+var id=g.getImageData(0,0,W,H),d=id.data,bd=bg.getImageData(0,0,W,H).data,n=d.length,i,v,hist=new Uint32Array(256);
+for(i=0;i<n;i+=4)hist[(bd[i]*299+bd[i+1]*587+bd[i+2]*114)/1000|0]++;  // levels from the picture before sharpening
+for(i=0;i<n;i+=4){for(var j=0;j<3;j++){v=d[i+j]*2-bd[i+j];d[i+j]=v<0?0:v>255?255:v}}  // unsharp mask, amount 1
+// paper = the most common light shade -> white; darkest 0.1% (the ink) -> black
+var px=n/4,lo=0,hi=255,s=0,pk=0;for(i=128;i<256;i++)if(hist[i]>pk){pk=hist[i];hi=i}
+for(i=0;i<256;i++){s+=hist[i];if(s>px*0.001){lo=i;break}}
+if(hi-lo<30)lo=Math.max(0,hi-30);
+var L=new Uint8ClampedArray(256);for(i=0;i<256;i++){v=Math.min(1,Math.max(0,(i-lo)/(hi-lo)));L[i]=Math.round(Math.pow(v,1.8)*255)}
+if(mode=='dark'){for(i=0;i<n;i+=4){d[i]=L[d[i]];d[i+1]=L[d[i+1]];d[i+2]=L[d[i+2]]}}
+else{var h2=new Uint32Array(256),gy=new Uint8Array(px);for(i=0;i<n;i+=4){v=L[(d[i]*299+d[i+1]*587+d[i+2]*114)/1000|0];gy[i>>2]=v;h2[v]++}
+var sum=0,sb=0,wb=0,best=0,t=128;for(i=0;i<256;i++)sum+=i*h2[i];  // Otsu threshold, moved towards white so thin strokes stay
+for(i=0;i<256;i++){wb+=h2[i];if(!wb)continue;var wf=px-wb;if(!wf)break;sb+=i*h2[i];var mb=sb/wb,mf=(sum-sb)/wf,bt=wb*wf*(mb-mf)*(mb-mf);if(bt>best){best=bt;t=i}}
+t=t+(255-t)*0.25;for(i=0;i<n;i+=4){v=gy[i>>2]<=t?0:255;d[i]=d[i+1]=d[i+2]=v}}
+g.putImageData(id,0,0);o.pr[mode]=c.toDataURL('image/png');ok(o.pr[mode])};im.onerror=function(){ok(o.src)};im.src=o.src})}
+function atMode(k,o,mode){o.mode=mode;return atEnh(o,mode).then(function(u){o.cur=u;atShow(k)})}
 function atAdd(k,file){if(!file||!/^image\//.test(file.type))return;var r=new FileReader();
-r.onload=function(){var src=r.result,im=new Image();im.onload=function(){IM[k].push({src:src,w:im.naturalWidth,h:im.naturalHeight});atShow(k)};im.src=src};
+r.onload=function(){var src=r.result,im=new Image();im.onload=function(){var o={src:src,w:im.naturalWidth,h:im.naturalHeight,pr:{}};
+atEnh(o,'dark').then(function(u){o.mode='dark';o.cur=u;IM[k].push(o);atShow(k)})};im.src=src};
 r.readAsDataURL(file)}
 function atShow(k){var z=document.querySelector('.box[data-k="'+k+'"] .ths');z.innerHTML='';
 IM[k].forEach(function(o,i){var s=document.createElement('span');s.className='th';
-s.innerHTML="<img alt='picture "+(i+1)+"'><button type='button' title='Remove this picture'>&times;</button>";
-s.querySelector('img').src=o.src;s.querySelector('button').onclick=function(){IM[k].splice(i,1);atShow(k)};z.appendChild(s)})}
+s.innerHTML="<img alt='picture "+(i+1)+"'><button type='button' class='rm' title='Remove this picture'>&times;</button><span class='md'>"+
+MODES.map(function(m){return "<button type='button' data-m='"+m[0]+"' title='"+m[2]+"'"+(o.mode==m[0]?" class='on'":'')+">"+m[1]+"</button>"}).join('')+"</span>";
+s.querySelector('img').src=o.cur||o.src;s.querySelector('.rm').onclick=function(){IM[k].splice(i,1);atShow(k)};
+[].forEach.call(s.querySelectorAll('.md button'),function(bt){bt.onclick=function(){if(o.mode!=bt.dataset.m){bt.textContent='...';atMode(k,o,bt.dataset.m)}}});
+z.appendChild(s)})}
 // paste: in the picture area any picture is taken; in the text box only a picture with no text
 // (copying cells from Excel puts text and a picture on the clipboard - that stays text)
 function atPaste(k,e,force){var it=e.clipboardData&&e.clipboardData.items;if(!it)return;var fs=[],txt=false;
@@ -143,7 +173,7 @@ var CSS="@page{size:A4 portrait;margin:0}*{box-sizing:border-box}html,body,.fo{m
 "@media screen{body{background:#eee}.pg{margin:10px auto;background:#fff}}";
 function atData(){var v=$('at_v').value.trim(),b=$('at_b').value.trim(),m=$('at_m').value.trimEnd(),d=$('at_d').value.trimEnd();
 // each column is a list of items: text lines (strings) then pictures (objects)
-var cols=[],add=function(h,t,im){var L=t.trim()?t.split('\n'):[];L=L.concat(im.map(function(o){return {src:o.src,w:o.w,h:o.h}}));if(L.length)cols.push([h,L])};
+var cols=[],add=function(h,t,im){var L=t.trim()?t.split('\n'):[];L=L.concat(im.map(function(o){return {src:o.cur||o.src,w:o.w,h:o.h}}));if(L.length)cols.push([h,L])};
 add('SHIPPING MARK',m,IM.m);add('DESCRIPTION',d,IM.d);
 if(!cols.length){alert('Fill SHIPPING MARK or DESCRIPTION (text or picture) first.');return null}
 return {v:v,b:b,cols:cols}}
