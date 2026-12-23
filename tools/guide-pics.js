@@ -17,6 +17,7 @@
     "bayplan": { w: 982, h: 600, marks: [[1,4.89,12.67,81.31,7],[2,4.89,32.68,90.22,7],[3,22.91,42.35,22.81,5.67],[4,4.89,73.89,9.14,6.5],[5,87.22,12.67,7.89,7]] },
     "sum-edi": { w: 982, h: 569, marks: [[1,4.99,14.94,43.33,7.38],[2,49.34,12.48,21.66,9.84],[3,4.99,32.34,29.33,5.98],[4,4.99,43.94,29.33,6.33],[5,72.02,8.61,22.99,5.98],[7,85.26,15.99,9.75,6.33]] },
     "attached": { w: 982, h: 586, marks: [[1,10.73,7.68,29.74,5.8],[2,4.99,19.28,44.2,40.96],[3,4.99,61.26,44.2,12.8],[4,18.19,76.88,16.29,6.31],[5,4.99,76.45,12.18,6.31],[6,35.5,76.96,6.77,6.14]] },
+    "nsw-e-do": { w: 982, h: 230, marks: [[1,4.99,29.13,70.29,18.26],[2,76.29,31.74,8.16,15.65],[6,85.26,31.74,9.75,15.65]] },
     "icd": { w: 982, h: 248, marks: [[1,4.99,34.27,38.06,16.94],[2,44.07,36.69,19.03,14.52],[3,64.11,36.69,19.03,14.52],[4,84.16,19.76,10.85,13.71],[6,84.16,36.69,9.75,14.52]] },
     "do": { w: 982, h: 439, marks: [[1,4.99,26.42,56.03,9.57],[2,62.04,26.42,32.97,9.57],[3,4.99,43.51,27.5,9.57],[4,62.04,43.28,13.24,9.79],[5,76.29,44.87,8.16,8.2],[7,85.26,44.87,9.75,8.2]] }
   };
@@ -69,6 +70,14 @@
       ["กด <b>PRINT ATTACHED</b> → หน้าต่างพิมพ์ A4 (ตั้ง Scale = Default / 100%)", "Click <b>PRINT ATTACHED</b> → A4 print window (set Scale = Default / 100%)"],
       ["หรือกด <b>SAVE PDF</b> → หน้าต่าง Save ขึ้นทุกครั้ง เลือกโฟลเดอร์แล้วกด Save (ชื่อ <code>Attached &lt;BL NO.&gt;.pdf</code> ใส่ให้แล้ว)", "Or click <b>SAVE PDF</b> → a Save window opens every time: choose the folder and click Save (<code>Attached &lt;BL NO.&gt;.pdf</code> is filled in)"],
       ["กด <b>Clear</b> เพื่อทำ B/L ถัดไป (VESSEL / BL NO. ยังอยู่)", "Click <b>Clear</b> for the next B/L (VESSEL / BL NO. stay)"]
+    ],
+    "nsw-e-do": [
+      ["ลากไฟล์ <b>free time</b> (.xls / .xlsx) มาวาง หลายไฟล์ได้", "Drop the <b>free time</b> file (.xls / .xlsx) here; several files are fine"],
+      ["กด <b>Process</b>", "Click <b>Process</b>"],
+      ["เลือก <b>FREE TIME START</b> ครั้งเดียว ลงทุก B/L", "Choose <b>FREE TIME START</b> once; it goes on every B/L"],
+      ["B/L ที่เป็น <code>7 N</code>: ติ๊ก เลือก <b>LCL (AGENT)</b> หรือ <b>LCL (CNEE)</b> แล้วกด <b>Set Status on ticked B/Ls</b> (<code>7 N-A</code> / <code>7 N-C</code> ใส่ให้แล้ว)", "For <code>7 N</code> B/Ls: tick them, choose <b>LCL (AGENT)</b> or <b>LCL (CNEE)</b>, then click <b>Set Status on ticked B/Ls</b> (<code>7 N-A</code> / <code>7 N-C</code> are already filled in)"],
+      ["ดูกล่องตรวจสอบจนเป็นสีเขียว แล้วกด <b>Download FREE TIME E-DO.xls</b>", "When the check box is green, click <b>Download FREE TIME E-DO.xls</b>"],
+      ["กด <b>Clear files</b> เพื่อเริ่มงานใหม่", "Click <b>Clear files</b> to start a new job"]
     ],
     "icd": [
       ["ลากไฟล์ทั้งลำมาวางพร้อมกัน: <b>CLIS</b> (.txt 2 ไฟล์ + .xml) · <b>MMAN</b> (.txt + .xml) · <b>MF.xls</b> · <b>CNTRS.xls</b>", "Drop the whole-vessel files here together: <b>CLIS</b> (2 .txt + .xml) · <b>MMAN</b> (.txt + .xml) · <b>MF.xls</b> · <b>CNTRS.xls</b>"],

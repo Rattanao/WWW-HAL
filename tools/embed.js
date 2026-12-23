@@ -36,7 +36,15 @@ document.write('<script src="auth.js"><\/script><script>HAL_AUTH.guard()<\/scrip
       box-shadow: 0 0 0 #11461e, 0 2px 4px rgba(0,0,0,.3), inset 0 2px 3px rgba(0,0,0,.25) !important; }
     html.embedded button.x-dl:disabled { background: linear-gradient(180deg, #d5d9d6, #b9bfbb) !important; color: #6b726d !important;
       border-color: #9aa19c !important; text-shadow: none; cursor: not-allowed; box-shadow: 0 5px 0 #8c938e, 0 6px 8px rgba(0,0,0,.15) !important; }
+    html.embedded button.x-dl { margin-left: 0 !important; }   /* NSW_E-DO: #dl { margin-left: auto } would push it right */
     html.embedded .x-dl-left { justify-content: flex-start !important; gap: 14px; }
+
+    /* NSW_E-DO: dd/mm/yyyy date box, same as DO */
+    html.x-dmy .dmy { position: relative; display: inline-flex; align-items: center; gap: 4px; }
+    html.x-dmy .dmy input[type=text] { font: inherit; width: 8em; padding: 6px 9px; border-radius: 6px; }
+    html.x-dmy .dmy input.dmy-real { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; padding: 0; border: 0 !important; }
+    html.x-dmy .dmy-cal { border: 1px solid var(--line, #d5dae3); background: #fff; border-radius: 8px; cursor: pointer; font-size: 16px; padding: 6px 8px; line-height: 1; }
+    html.x-dmy .dmy input.bad-date { border-color: #c62828 !important; color: #c62828; }
 
     /* ตัวหนังสือเล็กลง ให้ดูไม่รก (ทุกเครื่องมือในเว็บรวม) */
     [hidden] { display: none !important; }   /* e.g. Bayplan .job { display: flex } would show an empty "Job file" */
@@ -131,5 +139,49 @@ document.write('<script src="auth.js"><\/script><script>HAL_AUTH.guard()<\/scrip
       const row = b.parentElement, head = row.querySelector(":scope > h1, :scope > h2, :scope > h3");
       if (head) { head.after(b); row.classList.add("x-dl-left"); } else row.prepend(b);
     }
+  });
+
+  // ---- NSW_E-DO: ช่องวันที่เป็น dd/mm/yyyy เสมอ + ปุ่มปฏิทิน เหมือนหน้า DO (โค้ดเดียวกับใน do.html) ----
+  document.addEventListener("DOMContentLoaded", () => {
+    if (!/nsw-e-do\.html$/.test(location.pathname) || document.querySelector(".dmy")) return;
+    root.classList.add("x-dmy");
+    (() => {
+      const P = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+      const show = v => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : ""; };
+      const parse = s => {
+        const m = /^\s*(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})\s*$/.exec(s); if (!m) return null;
+        const d = new Date(Date.UTC(+m[3], +m[2] - 1, +m[1]));
+        return d.getUTCDate() === +m[1] && d.getUTCMonth() === +m[2] - 1 ? d.toISOString().slice(0, 10) : null;
+      };
+      function dmy(inp) {
+        if (inp.dataset.dmy) return; inp.dataset.dmy = "1";
+        const box = document.createElement("span"), txt = document.createElement("input"), btn = document.createElement("button");
+        box.className = "dmy"; txt.type = "text"; txt.placeholder = "dd/mm/yyyy"; txt.inputMode = "numeric"; txt.maxLength = 10;
+        txt.autocomplete = "off"; txt.title = inp.title || "dd/mm/yyyy";
+        btn.type = "button"; btn.className = "dmy-cal"; btn.title = "Calendar"; btn.innerHTML = "&#128197;";
+        inp.parentNode.insertBefore(box, inp); box.append(txt, btn, inp); inp.classList.add("dmy-real"); inp.tabIndex = -1;
+        if (inp.id) { const l = document.querySelector(`label[for="${inp.id}"]`); if (l) l.addEventListener("click", e => { e.preventDefault(); txt.focus(); }); }
+        Object.defineProperty(inp, "value", { configurable: true, get() { return P.get.call(this); },
+          set(v) { P.set.call(this, v); if (document.activeElement !== txt) txt.value = show(P.get.call(this)); } });
+        txt.value = show(P.get.call(inp));
+        const fire = () => { inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); };
+        txt.addEventListener("input", e => {
+          if (e.inputType && e.inputType.startsWith("insert") && /^[\d\/]*$/.test(txt.value) && !txt.value.includes("/")) {
+            const d = txt.value.slice(0, 8);   // 19122026 -> 19/12/2026 while typing
+            txt.value = d.length > 4 ? `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}` : d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+          }
+          const iso = txt.value.trim() ? parse(txt.value) : "";
+          txt.classList.toggle("bad-date", iso === null && txt.value.length >= 10);
+          if (iso !== null && iso !== P.get.call(inp)) { P.set.call(inp, iso); fire(); }
+        });
+        txt.addEventListener("blur", () => { if (parse(txt.value) || !txt.value.trim()) txt.value = show(P.get.call(inp)); });
+        inp.addEventListener("change", () => { if (document.activeElement !== txt) txt.value = show(P.get.call(inp)); });
+        btn.addEventListener("click", () => { try { inp.showPicker(); } catch { inp.focus(); } });
+      }
+      const scan = n => n.querySelectorAll && n.querySelectorAll('input[type="date"]').forEach(dmy);
+      scan(document);
+      new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && (n.matches('input[type="date"]') ? dmy(n) : scan(n)))))
+        .observe(document.body, { childList: true, subtree: true });
+    })();
   });
 })();

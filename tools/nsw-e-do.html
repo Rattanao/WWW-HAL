@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSW E-DO — FREE TIME</title>
+<link rel="icon" href="assets/hal-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root {
+    --navy: #1f3864; --navy-soft: #d9e1f2; --bg: #f3f5f9; --card: #ffffff;
+    --text: #1d2433; --muted: #5b6474; --line: #d5dae3; --stripe: #f7f9fc;
+    --red: #c00000; --green: #1e7b34;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Sarabun", Tahoma, sans-serif; font-size: 14px; background: var(--bg); color: var(--text); }
+  header { background: var(--navy); color: #fff; padding: 18px 16px; }
+  header .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  header .brand { background: #fff; border-radius: 6px; padding: 5px 10px; display: inline-flex; line-height: 0; flex: 0 0 auto; }
+  header .brand img { height: 30px; width: auto; display: block; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; }
+  header p { margin: 0; opacity: .8; font-size: 13px; }
+  header .by { margin-left: auto; font-weight: 700; font-size: 13px; text-align: right; line-height: 1.5; align-self: center; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  main { padding: 20px 16px 40px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+  .inputs { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 14px; align-items: end; }
+  @media (max-width: 820px) { .inputs { grid-template-columns: 1fr; } }
+  .inputs > div { min-width: 0; }
+  label.t { display: block; font-weight: 600; font-size: 14px; color: var(--navy); margin-bottom: 6px; }
+  label.t small { font-weight: 400; font-size: 12px; color: var(--muted); }
+  .drop { border: 2px dashed #9aa8c3; border-radius: 8px; padding: 10px 12px; font-size: 13px; text-align: center; cursor: pointer; background: #fafbfd; transition: .15s; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .drop.over { background: var(--navy-soft); border-color: var(--navy); }
+  .drop b { color: var(--navy); }
+  button { font: inherit; font-weight: 600; font-size: 14px; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; background: var(--navy); color: #fff; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  button.ghost { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+  .btns { display: flex; gap: 8px; }
+  .msg { color: var(--red); font-weight: 600; margin-top: 10px; white-space: pre-line; }
+  .hint { color: #555; font-size: 14px; margin-top: 8px; text-align: right; }
+  .info { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+  .info div { padding: 6px 12px; font-size: 13px; border-right: 1px solid var(--line); }
+  .info .k { background: var(--navy-soft); color: var(--navy); font-weight: 700; }
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th { background: var(--navy); color: #fff; padding: 9px 8px; white-space: nowrap; }
+  td { padding: 6px 10px; border-top: 1px solid var(--line); white-space: nowrap; text-align: center; }
+  td.l { text-align: left; }
+  tr.g1 td { background: #eef3fb; }
+  tr.sub td { border-top: 0; }
+  tr.tot td { background: #fff2cc; font-weight: 700; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+  .checks { margin: 14px 0; padding: 10px 14px; font-size: 13px; line-height: 1.5; border-radius: 10px; border: 1px solid #f0b4b4; background: #fff5f5; }
+  .checks.pass { border-color: #b7dfc0; background: #f3fbf5; color: #1d6b35; font-weight: 600; }
+  .checks h3 { margin: 0 0 6px; font-size: 14px; color: #b00; }
+  .checks ul { margin: 0; padding-left: 18px; }
+  .hidden { display: none !important; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding-bottom: 24px; }
+  footer a { color: var(--navy); }
+  .guide { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 14px; }
+  .guide > summary { padding: 10px 14px; font-weight: 700; color: var(--navy); cursor: pointer; }
+  .guide details { border-top: 1px solid var(--line); }
+  .guide details > summary { padding: 9px 14px 9px 26px; cursor: pointer; font-weight: 600; color: var(--text); }
+  .guide details[open] > summary { background: var(--navy-soft); color: var(--navy); }
+  .guide ul { margin: 6px 0 10px; padding: 0 16px 0 46px; line-height: 1.7; color: var(--text); }
+  .guide code { background: var(--navy-soft); color: var(--navy); padding: 1px 6px; border-radius: 4px; }
+  .guide .hint { margin: 0; text-align: left; padding: 9px 14px; border-top: 1px solid var(--line); color: var(--red); font-weight: 600; }
+  .setall { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; margin-bottom: 14px; padding: 12px 14px; background: var(--navy-soft); border-radius: 8px; }
+  input[type=date], select { font: inherit; padding: 6px 8px; border: 1px solid #9aa8c3; border-radius: 6px; background: #fff; color: var(--text); }
+  input[type=checkbox] { width: 17px; height: 17px; cursor: pointer; vertical-align: middle; }
+  #dl { margin-left: auto; background: var(--green); }
+  @media (max-width: 780px) { #dl { margin-left: 0; } }
+  tr.lcl td { background: #fff8dc; }
+  /* the whole table fits the page: long names wrap, Status is never cut off */
+  .tbl th, .tbl td { padding-left: 6px; padding-right: 6px; }
+  .tbl td.l { white-space: normal; min-width: 130px; }
+  .tbl select { padding: 5px 4px; max-width: 128px; }
+  @media (max-width: 900px) { .tbl table { font-size: 12.5px; } .tbl th { white-space: normal; } .tbl th, .tbl td { padding-left: 4px; padding-right: 4px; } }
+  /* phone: one card per B/L */
+  @media (max-width: 780px) {
+    .tbl thead tr { display: block; text-align: left; } .tbl thead th { display: none; } .tbl thead th:first-child { display: block; text-align: left; padding: 8px 10px; }
+    .tbl thead th:first-child::after { content: " every 7 N B/L"; }
+    .tbl tbody tr { display: grid; grid-template-columns: 28px 28px minmax(0, 1fr); align-items: center; padding: 6px 4px; border-top: 1px solid var(--line); }
+    .tbl tbody td { border: 0; padding: 3px 4px; background: none !important; text-align: left; }
+    .tbl tbody tr.lcl { background: #fff8dc; }
+    .tbl tbody td:nth-child(3) { font-weight: 700; }
+    .tbl tbody td:nth-child(n+4) { grid-column: 3; min-width: 0; }
+  }
+</style>
+<script src="embed.js"></script>
+</head>
+<body>
+<header><div class="wrap"><span class="brand"><img src="assets/hal-logo-hd.png" alt="Heung A Line"></span><h1>NSW E-DO</h1><p>Makes FREE TIME E-DO.xls · FREE TIME START · 7 N = LCL</p><span class="by">Project by Ms. Rattana Mudlae<br>Position Import DOC.</span></div></header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="inputs">
+      <div>
+        <label class="t">Free time file <small>.xls / .xlsx as exported from the system · several files allowed</small></label>
+        <div class="drop" id="drop"><span id="dropText"></span></div>
+        <input type="file" id="file" accept=".xls,.xlsx" multiple class="hidden">
+      </div>
+      <div class="btns">
+        <button id="run" disabled>Process</button>
+        <button id="clear" class="ghost" disabled>Clear files</button>
+      </div>
+    </div>
+    <div id="state" class="hint"></div>
+    <details class="guide">
+      <summary>📖 Guide / check rules (click to open)</summary>
+      <details><summary>1. File to add</summary><ul>
+        <li>The original free time file <b>.xls / .xlsx</b> with the headings <code>B/L No.</code> <code>Freedays</code> <code>ConsigneeCd</code> <code>Consignee Name</code> <code>STATUS</code> (7 N-A / 7 N-C / 7 N / 9 N)</li>
+        <li>Columns are found by their <b>heading</b>, in any order</li>
+      </ul></details>
+      <details><summary>2. FREE TIME START</summary><ul>
+        <li><b>Choose the date yourself</b>; the program does not fill one in</li>
+        <li>The date in the box above the table goes on <b>every B/L</b> (one date for the whole file)</li>
+        <li>Written in the file as <code>YYYY-MM-DD</code></li>
+      </ul></details>
+      <details><summary>3. Status</summary><ul>
+        <li><code>7 N-A</code> = <b>LCL (AGENT)</b> · <code>7 N-C</code> = <b>LCL (CNEE)</b> filled in automatically (light yellow rows), and you can still change it</li>
+        <li><code>7 N</code> = <b>LCL</b>, then <b>choose</b> AGENT or CNEE <b>yourself</b></li>
+        <li><code>9 N</code> or an empty cell: nothing to do, Status is left <b>empty</b> in the file</li>
+        <li><b>Tick the B/Ls</b>, choose the Status, then click <b>Set Status on ticked B/Ls</b> (the tick in the table heading = every 7 N B/L), or choose it per B/L in the table</li>
+        <li>A file without a STATUS column gives a warning, and you can choose the Status for every B/L</li>
+        <li><code>LCL (AGENT)</code> = carrier's labour · <code>LCL (CNEE)</code> = customer's labour</li>
+      </ul></details>
+      <details><summary>4. File you get</summary><ul>
+        <li><b>FREE TIME E-DO.xls</b> — <code>B/L No.</code> · <code>Freedays</code> · <code>FREE TIME START</code> · <code>ConsigneeCd</code> · <code>Consignee Name</code> · <code>Status</code></li>
+        <li>Yellow heading · Consignee Name left aligned · prints on A4, fitted to the page width</li>
+        <li>No date chosen, a duplicate B/L or an empty cell in the source file gives a red warning</li>
+      </ul></details>
+      <p class="hint">Files are processed in your browser only and are never uploaded</p>
+    </details>
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <section class="card hidden" id="result">
+    <div class="setall">
+      <div><label class="t" for="allDate">FREE TIME START <small>for every B/L</small></label><input type="date" id="allDate"></div>
+      <div><label class="t" for="allStatus">Status (7 N) <small>ticked B/Ls only</small></label><select id="allStatus"></select></div>
+      <button id="apply" disabled>Set Status on ticked B/Ls</button>
+      <button id="dl">⬇ Download FREE TIME E-DO.xls</button>
+    </div>
+    <div class="msg" id="msg2" style="margin:0 0 10px"></div>
+    <div class="checks" id="checks"></div>
+    <div class="hint" id="blank" style="margin:0 0 8px"></div>
+    <div class="tbl"><table>
+      <thead><tr><th><input type="checkbox" id="tickAll" aria-label="Tick every B/L"></th><th>NO.</th><th>B/L No.</th><th>Freedays</th><th>FREE TIME START</th><th>ConsigneeCd</th><th>Consignee Name</th><th>Status</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div>
+  </section>
+</main>
+<footer><a href="https://github.com/Rattanao/NSW_E-DO">github.com/Rattanao/NSW_E-DO</a> · Version 2026-12-23</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const STATUS = ["LCL (AGENT)", "LCL (CNEE)"];
+const NEED = { bl: "B/L No.", free: "Freedays", code: "ConsigneeCd", name: "Consignee Name" };   // must be in the input
+const norm = s => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+const key = s => norm(s).toUpperCase();
+// r.lcl = 7 N; r.can = Status may be chosen (7 N, or every B/L when the file has no 7 N / 9 N column)
+const base = r => r.lcl ? "LCL" : "";
+const statusOptions = (sel, b = "") => `<option value="${b}">${b} — choose —</option>` + STATUS.map(s => `<option${s === sel ? " selected" : ""}>${s}</option>`).join("");
+let files = [], rows = [];
+$("allStatus").innerHTML = statusOptions("");
+
+// ---------- file input ----------
+const drop = $("drop"), inp = $("file");
+drop.onclick = () => inp.click();
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); add(e.dataTransfer.files); };
+inp.onchange = () => { add(inp.files); inp.value = ""; };
+function add(list) {
+  for (const f of list) if (/\.xlsx?$/i.test(f.name) && !files.some(x => x.name === f.name)) files.push(f);
+  $("dropText").innerHTML = files.length ? files.map(f => `<b>${esc(f.name)}</b>`).join(" · ") : 'Drop the file here, or <b>click to choose a file</b>';
+  $("run").disabled = $("clear").disabled = !files.length;
+  $("state").textContent = files.length ? "Ready — click Process" : "Add the file, then click Process";
+}
+add([]);
+$("clear").onclick = () => {
+  files = []; rows = []; add([]);
+  $("allDate").value = $("allStatus").value = $("msg").textContent = "";
+  $("result").classList.add("hidden");
+};
+
+// ---------- read ----------
+// the Status column of the input holds 7 N (= LCL) / 9 N (left alone): heading "Status" first, else the column with most such values
+// 7 N-A = LCL (AGENT), 7 N-C = LCL (CNEE): filled in, still changeable on the page (user, 2026-12-23)
+const CODE = /^([79])\s*N(?:\s*-\s*([AC]))?$/i;
+const AUTO = { A: STATUS[0], C: STATUS[1] };
+function codeColumn(head, data) {
+  let best = head.indexOf("STATUS"), most = 0;   // a Status column with no 7 N at all still counts
+  head.forEach((h, c) => {
+    const n = data.filter(r => CODE.test(norm(r[c]))).length;
+    if (n) { const score = n + (h.includes("STATUS") ? 1e6 : 0); if (score > most) { most = score; best = c; } }
+  });
+  return best;
+}
+function readSheet(buf, fname) {
+  const wb = XLSX.read(buf, { type: "array" });
+  let missing = Object.values(NEED);
+  for (const sn of wb.SheetNames) {
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: false, defval: "" });
+    for (let h = 0; h < Math.min(aoa.length, 15); h++) {
+      const head = aoa[h].map(key), col = n => head.indexOf(key(n));
+      const miss = Object.values(NEED).filter(n => col(n) < 0);
+      if (miss.length < missing.length) missing = miss;
+      if (miss.length) continue;
+      const get = (r, n) => { const c = col(n); return c < 0 ? "" : norm(r[c]); };
+      const data = aoa.slice(h + 1).filter(r => get(r, NEED.bl)), cc = codeColumn(head, data);
+      return data.map(r => {
+        const raw = cc < 0 ? "" : key(r[cc]), m = raw.match(CODE);
+        const code = cc < 0 ? "" : m ? m[1] : raw ? "?" : "9";   // "7", "9" (also an empty cell), "?" = something else, "" = no column
+        const o = { date: "", raw, code79: code, lcl: code === "7", can: code === "7" || code === "" };
+        o.status = (o.lcl && m[2] && AUTO[m[2]]) || base(o);
+        for (const [k, n] of Object.entries(NEED)) o[k] = get(r, n);
+        return o;
+      });
+    }
+  }
+  throw new Error(`${fname}: heading not found: ${missing.join(", ")}`);
+}
+$("run").onclick = async () => {
+  $("msg").textContent = ""; $("result").classList.add("hidden");
+  try {
+    const out = [];
+    for (const f of files) out.push(...readSheet(new Uint8Array(await f.arrayBuffer()), f.name));
+    if (!out.length) throw new Error("No B/L found in the file");
+    const old = new Map(rows.map(r => [r.bl, r]));   // Process again keeps what was already chosen
+    out.forEach(r => { const o = old.get(r.bl); r.date = $("allDate").value; if (o && o.raw === r.raw && o.code79 === r.code79) r.status = o.status; });
+    rows = out; show();
+    $("result").classList.remove("hidden");
+    $("state").textContent = `${rows.length} B/Ls found · 7 N = ${rows.filter(r => r.lcl).length} (AGENT ${rows.filter(r => r.status === STATUS[0]).length} · CNEE ${rows.filter(r => r.status === STATUS[1]).length}) · 9 N / empty = ${rows.filter(r => r.code79 === "9").length}`;
+  } catch (e) { $("msg").textContent = e.message || String(e); $("state").textContent = ""; }
+};
+
+// ---------- table ----------
+function show() {
+  $("tbody").innerHTML = rows.map((r, i) => `<tr data-i="${i}"${r.lcl ? ' class="lcl"' : ""}><td>${r.can ? `<input type="checkbox"${r.on ? " checked" : ""} aria-label="Tick ${esc(r.bl)}">` : ""}</td><td>${i + 1}</td><td>${esc(r.bl)}</td><td>${esc(r.free)}</td>`
+    + `<td>${r.date}</td><td>${esc(r.code)}</td><td class="l">${esc(r.name)}</td>`
+    + `<td>${r.can ? `<select aria-label="Status ${esc(r.bl)}">${statusOptions(r.status, base(r))}</select>` : ""}</td>` + "</tr>").join("");
+  check();
+}
+$("tbody").onchange = e => {
+  const r = rows[e.target.closest("tr").dataset.i];
+  if (e.target.type === "checkbox") r.on = e.target.checked;
+  else r.status = e.target.value;
+  check();
+};
+$("apply").onclick = () => {
+  const s = $("allStatus").value;
+  if (!s) { $("msg2").textContent = "Choose a Status first"; return; }
+  rows.filter(r => r.on).forEach(r => { r.status = s; r.on = false; });   // untick, ready for the next group
+  show();
+};
+// one date for every B/L, picked only in the box above the table; Status only to the ticked ones (user, 2026-12-23)
+$("allDate").onchange = e => { rows.forEach(r => { r.date = e.target.value; }); show(); };
+$("tickAll").onchange = e => { rows.forEach(r => { r.on = r.can && e.target.checked; }); show(); };
+function problems() {
+  const w = [], list = f => { const b = rows.filter(f).map(r => r.bl); return `${b.length} B/L (${b.slice(0, 5).join(", ")}${b.length > 5 ? " …" : ""})`; };
+  if (rows.some(r => !r.date)) w.push("FREE TIME START not chosen: " + list(r => !r.date));
+  if (rows.some(r => r.status === "LCL")) w.push("7 N without AGENT / CNEE: " + list(r => r.status === "LCL"));
+  if (rows.some(r => r.code79 === "?")) w.push("STATUS is not 7 N / 7 N-A / 7 N-C / 9 N (left empty): " + list(r => r.code79 === "?"));
+  if (rows.some(r => r.code79 === "")) w.push("No STATUS column in the file, choose LCL yourself: " + list(r => r.code79 === ""));
+  for (const [k, n] of Object.entries(NEED)) if (rows.some(r => !r[k])) w.push(`${n} is empty in the source file: ` + list(r => !r[k]));
+  const dup = [...new Set(rows.map(r => r.bl).filter((b, i, a) => a.indexOf(b) !== i))];
+  if (dup.length) w.push("Duplicate B/L: " + dup.join(", "));
+  return w;
+}
+function check() {
+  const cnt = f => rows.filter(f).length, on = cnt(r => r.on), can = cnt(r => r.can);
+  $("apply").disabled = !on; $("apply").textContent = on ? `Set Status on ticked B/Ls (${on})` : "Set Status on ticked B/Ls";
+  $("tickAll").checked = on > 0 && on === can; $("tickAll").indeterminate = on > 0 && on < can;
+  $("msg2").textContent = "";
+  $("blank").textContent = `Total ${rows.length} B/Ls · AGENT ${cnt(r => r.status === STATUS[0])} · CNEE ${cnt(r => r.status === STATUS[1])} · Status empty ${cnt(r => !r.status)}`;
+  const w = problems(), ck = $("checks");
+  ck.className = w.length ? "checks" : "checks pass";
+  ck.innerHTML = w.length ? `<h3>Please check</h3><ul>${w.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "✓ Every B/L has FREE TIME START · no duplicate B/L";
+}
+
+// ---------- write .xls (BIFF8) — same look as the user's sample file + picture of 2026-12-23 (yellow heading, wide left Consignee Name) ----------
+// The free SheetJS build cannot write fonts/borders to .xls, so the records are written here.
+function buildXls(aoa) {
+  const u16 = (...v) => v.flatMap(x => [x & 255, (x >> 8) & 255]);
+  const u32 = (...v) => v.flatMap(x => [x & 255, (x >>> 8) & 255, (x >>> 16) & 255, (x >>> 24) & 255]);
+  const uni = s => [...Array(s.length).keys()].flatMap(i => u16(s.charCodeAt(i)));
+  const rec = (t, d) => [...u16(t, d.length), ...d];
+  const hex = h => h.match(/../g).map(x => parseInt(x, 16));
+  const font = (name, pt) => rec(0x31, [...u16(pt * 20, 0, 0x7FFF, 400, 0), 0, 0, 0, 0, name.length, 1, ...uni(name)]);
+  const bof = type => rec(0x809, [...u16(0x600, type, 0x0DBB, 0x07CC), ...u32(0, 6)]);
+  // globals
+  const W = 0x3E;   // palette slot of the grey grid line (A9A9A9)
+  const g1 = [...bof(5), ...rec(0x42, u16(1200)), ...rec(0x3D, u16(0, 0, 24000, 12000, 0x38, 0, 0, 1, 600))];
+  for (let i = 0; i < 4; i++) g1.push(...font("Tahoma", 11));
+  g1.push(...font("Tahoma", 8));                                                                 // font index 5
+  g1.push(...rec(0xE0, hex("00000000f5ff200000000000000000000000c020")));                        // Normal style
+  for (let i = 0; i < 14; i++) g1.push(...rec(0xE0, hex("00000000f5ff200000f40000000000000000c020")));
+  g1.push(...rec(0xE0, hex("000000000100200000000000000000000000c020")));       // 15 default cell
+  g1.push(...rec(0xE0, hex("050031000100120040fc11113e1f3e1f00060920")));                        // 16 text, centred, thin border, white
+  g1.push(...rec(0xE0, hex("050031000100110040fc11113e1f3e1f00060920")));                        // 17 same, left (Consignee Name)
+  g1.push(...rec(0xE0, hex("050031000100120040fc11113e1f3e1f00060d20")));                        // 18 heading: yellow, centred
+  g1.push(...rec(0xE0, hex("050031000100110040fc11113e1f3e1f00060d20")));                        // 19 heading: yellow, left
+  const NAME = 4, xf = (r, c) => (r ? 16 : 18) + (c === NAME ? 1 : 0);
+  g1.push(...rec(0x293, [...u16(0x8000), 0, 255]));
+  const pal = hex("000000ffffffff000000ff000000ffffff00ff00ff00ffff800000008000000080808000800080008080c0c0c0808080"
+    + "9999ff993366ffffccccffff660066ff80800066ccccccff000080ff00ffffff0000ffff8000808000000080800000ff"
+    + "00ccffccffffccffccffff9999ccffff99cccc99ffffcc993366ff33cccc99cc00ffcc00ff9900ff6600666699969696"
+    + "003366339966003300333300993300993366333399333333");
+  pal.splice((W - 8) * 3, 3, 0xA9, 0xA9, 0xA9);
+  const pb = []; for (let i = 0; i < 56; i++) pb.push(pal[i * 3], pal[i * 3 + 1], pal[i * 3 + 2], 0);
+  g1.push(...rec(0x92, [...u16(56), ...pb]));
+  // shared strings, cut into CONTINUE records between strings (max 8224 bytes a record)
+  const idx = new Map(); let total = 0;
+  aoa.flat().forEach(s => { if (s !== "") { total++; if (!idx.has(s)) idx.set(s, idx.size); } });
+  const parts = [u32(total, idx.size)];
+  for (const s of idx.keys()) {
+    const b = [...u16(s.length), 1, ...uni(s)];
+    if (parts[parts.length - 1].length + b.length > 8200) parts.push([]);
+    parts[parts.length - 1].push(...b);
+  }
+  const sst = parts.flatMap((p, i) => rec(i ? 0x3C : 0xFC, p));
+  const bsLen = 4 + 8 + 10, sheetPos = g1.length + bsLen + sst.length + 4;
+  const globals = [...g1, ...rec(0x85, [...u32(sheetPos), 0, 0, 5, 1, ...uni("Sheet")]), ...sst, ...rec(0x0A, [])];
+  // sheet
+  const cols = [0x1119, 0x0C66, 0x0DB3, 0x0A00, 0x22E0, 0x0B33], n = aoa.length, nc = cols.length;
+  const chunks = [globals, bof(0x10), rec(0x81, u16(0x05C1)), rec(0x225, u16(0, 0x114)),
+    rec(0xA1, [...u16(9, 100, 1, 1, 0, 2, 600, 600), ...hex("333333333333d33f333333333333d33f"), ...u16(1)]),   // print: A4, all columns on one page width
+    rec(0x55, u16(8)),
+    ...cols.map((w, i) => rec(0x7D, u16(i, i, w, 15, 2, 0))), rec(0x200, [...u32(0, n), ...u16(0, nc, 0)])];
+  // rows in blocks of 32: ROW records, then their cells
+  for (let b = 0; b < n; b += 32) {
+    const end = Math.min(b + 32, n);
+    for (let r = b; r < end; r++) chunks.push(rec(0x208, [...u16(r, 0, nc, r ? 0x14A : 0xFF, 0, 0), ...u32(0x0F0140)]));
+    for (let r = b; r < end; r++) for (let c = 0; c < nc; c++) {
+      const s = aoa[r][c];
+      chunks.push(s === "" ? rec(0x201, u16(r, c, xf(r, c))) : rec(0xFD, [...u16(r, c, xf(r, c)), ...u32(idx.get(s))]));
+    }
+  }
+  chunks.push(rec(0x23E, hex("b60600000000400000000000000000000000")), rec(0x0A, []));
+  const stream = Uint8Array.from(chunks.flat());
+  const cfb = XLSX.CFB.utils.cfb_new();
+  XLSX.CFB.utils.cfb_add(cfb, "/Workbook", stream);
+  XLSX.CFB.utils.cfb_del(cfb, "/\u0001Sh33tJ5");
+  return new Uint8Array(XLSX.CFB.write(cfb, { type: "array", fileType: "cfb" }));
+}
+const table = () => [["B/L No.", "Freedays", "FREE TIME START", "ConsigneeCd", "Consignee Name", "Status"],
+  ...rows.map(r => [r.bl, r.free, r.date, r.code, r.name, r.status])];
+$("dl").onclick = () => {
+  const w = problems();
+  if (w.length && !confirm("Still to check:\n\n" + w.join("\n") + "\n\nDownload anyway?")) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([buildXls(table())], { type: "application/vnd.ms-excel" }));
+  a.download = "FREE TIME E-DO.xls"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+</script>
+</body>
+</html>
