@@ -28,7 +28,7 @@ html, body { height: 100%; }
 body { margin: 0; font-family: "Sarabun", Tahoma, sans-serif; font-size: 15px; color: var(--text); background: var(--bg); overflow: hidden; }
 button { font: inherit; color: inherit; }
 
-/* แท็บสลับ SVMS / WWW-HAL (เฉพาะเครื่องที่เปิดมาจาก SVMS) */
+/* แท็บสลับ SVMS / WWW-HAL / Forwarder (เฉพาะเครื่องที่เปิดมาจาก SVMS) */
 .apptabs { display: none; }
 body.has-tabs { --tabs-h: 40px; }
 body.has-tabs .apptabs { height: var(--tabs-h); display: flex; align-items: flex-end; gap: 4px; padding: 0 16px; background: var(--blue-dark); }
@@ -111,7 +111,7 @@ body.side-closed .side { margin-left: calc(var(--side-w) * -1); }
 </head>
 <body>
 
-<nav class="apptabs" aria-label="Programs"><a id="toSvms" href="http://127.0.0.1:8765/" target="_blank">SVMS</a><a class="on" href="#" aria-current="page">WWW-HAL</a></nav>
+<nav class="apptabs" aria-label="Programs"><a href="http://127.0.0.1:8765/" data-win="svms" target="_blank">SVMS</a><a class="on" href="#" aria-current="page">WWW-HAL</a><a href="https://rattanao.github.io/Check-MNF-Forwarder/" data-win="forwarder" target="_blank">Forwarder</a></nav>
 
 <header class="topbar">
   <button class="burger" id="burger" aria-label="Open / close menu">
@@ -254,13 +254,31 @@ if (matchMedia("(max-width: 760px)").matches) document.body.classList.add("side-
     if (localStorage.getItem("svmsTab") !== "1") return;
   } catch (e) { return; }
   document.body.classList.add("has-tabs");
-  window.name = "wwwhal";
-  const hop = function(url,name){   // go to the other tab without reloading it; open it only if it is not open yet
-  var w=window.open('',name),fresh=false;if(!w)return false;
-  try{fresh=w.location.href==='about:blank'}catch(e){}
-  if(fresh)w.location.href=url;w.focus();return true};
-  $("toSvms").addEventListener("click", e => { if (hop(e.currentTarget.href, "svms")) e.preventDefault(); });
-  document.querySelector(".apptabs .on").addEventListener("click", e => e.preventDefault());
+  (function(me){
+  // the 3 pages (SVMS, WWW-HAL, Forwarder) tell each other their window, so a tab goes back to the open page, no reload, no second copy
+  var OK=['http://127.0.0.1:8765','http://localhost:8765','https://rattanao.github.io'],NM=['svms','wwwhal','forwarder'],P={};
+  window.name=me;window.halPeers=P;
+  function hi(w){try{if(w&&w!==window&&!w.closed)w.postMessage({halTab:me},'*')}catch(e){}}
+  function all(){var w=window.opener,i,k,q;for(i=0;w&&i<5;i++){hi(w);try{w=w.opener}catch(e){w=null}}
+  for(k in P){hi(P[k]);try{q=P[k].halPeers;for(i in q)if(i!==me&&!P[i]){P[i]=q[i];hi(q[i])}}catch(e){}}}
+  addEventListener('message',function(e){var n=e.data&&e.data.halTab,g=e.data&&e.data.halGo;if(OK.indexOf(e.origin)<0)return;
+  if(g&&P[g]&&same(P[g])){window.open('',g);return}
+  if(NM.indexOf(n)<0||n===me||!e.source)return;
+  var isNew=P[n]!==e.source;P[n]=e.source;if(isNew){hi(e.source);all()}});
+  all();setInterval(all,2000);
+  // bring an open page to the front: the browser allows it by name between a page and the one that opened it, else through the sister site
+  function kin(x,w){try{return x.opener===w||w.opener===x}catch(e){return false}}
+  function same(x){try{return !!x.halPeers}catch(e){return false}}
+  function go(w,n){var k,q;if(same(w)||kin(window,w)){window.open('',n);return}
+  for(k in P){q=P[k];try{if(q!==w&&q.halPeers&&kin(q,w)){q.open('',n);if(w.opener===q)window.open('',n);return}}catch(e){}}
+  for(k in P)if(P[k]!==w)try{P[k].postMessage({halGo:n},'*')}catch(e){}
+  w.focus()}
+  document.querySelectorAll('.apptabs a').forEach(function(a){a.addEventListener('click',function(e){
+  var n=a.getAttribute('data-win'),w=P[n],fresh=false;if(!n){e.preventDefault();return}
+  if(w&&!w.closed){e.preventDefault();go(w,n);return}
+  w=window.open('',n);if(!w)return;e.preventDefault();try{fresh=w.location.href==='about:blank'}catch(x){}
+  if(fresh)w.location.href=a.href;P[n]=w;w.focus()})});
+  })('wwwhal');
 })();
 
 // ---- เข้าสู่ระบบ (ตั้งค่าใน tools/auth.js) ----
