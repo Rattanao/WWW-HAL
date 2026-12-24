@@ -54,6 +54,7 @@ const FILES = {
   ],
 
   "check-cntrs.html": [
+    ["`⚠ ${items.length} ข้อ` : \"⚠ 1 ข้อ\"", "`⚠ ${items.length} issues` : \"⚠ 1 issue\""],
     ["<summary>1. ไฟล์ที่ต้องใส่</summary>", "<summary>1. Files to add</summary>"],
     ["<li>แยกประเภทไฟล์ให้เองจากเนื้อหา (ตั้งชื่ออะไรก็ได้)</li>", "<li>File types are detected from their content (any file name works)</li>"],
     ["<li>CNTRS วางได้หลายไฟล์ เช่น BMT / LCH / LKR</li>", "<li>You can add several CNTRS files, e.g. BMT / LCH / LKR</li>"],

@@ -567,8 +567,9 @@
     const pair = (mv, cv, ok, hide) => (hide && ok)
       ? [{ v: "-" }, { v: "-" }]
       : [{ v: dash(mv), s: ok ? null : "bad" }, { v: dash(cv) }];
-    const icon = ok => ({ v: ok ? "✓" : "⚠", s: ok ? "ok" : "bad" });
-    const cells = [{ v: i }, { v: dash(r.item) }, { v: r.cno }, { v: dash(r.blNo) }, { v: dash(r.consignee) }];
+    const icon = ok => (ok ? { v: "-" } : { v: "⚠", s: "bad" });
+    const passed = !r.note;
+    const cells = [passed ? { v: "✓", s: "ok" } : { v: "⚠", s: "bad" }, { v: dash(r.item) }, { v: r.cno }, { v: dash(r.blNo) }, { v: dash(r.consignee) }];
     cells.push(...pair(r.shedM, r.shedC, r.shedOk, true), icon(r.shedOk));
     cells.push(...pair(r.statusM, r.statusC, r.statusOk, true), icon(r.statusOk));
     cells.push(...pair(r.tempM, r.tempC, r.tempOk, true), icon(r.tempOk));
@@ -580,7 +581,7 @@
     return cells;
   }
 
-  const HEADERS = ["NO.", "ITEM", "CONTAINER NO.", "B/L NO.", "CONSIGNEE",
+  const HEADERS = ["✓/⚠", "ITEM", "CONTAINER NO.", "B/L NO.", "CONSIGNEE",
     "SHED (MANIFEST)", "SHED (CNTRS)", "SHED ✓/⚠", "STATUS (MANIFEST)", "STATUS (CNTRS)", "STATUS ✓/⚠",
     "TEMP (MANIFEST)", "TEMP (CNTRS)", "TEMP ✓/⚠", "VENT (MANIFEST)",
     "DG CLASS/UN (MANIFEST)", "DG CLASS/UN (CNTRS)", "DG ✓/⚠", "REMARK (CNTRS)", "REMARK ✓/⚠", "NOTE"];

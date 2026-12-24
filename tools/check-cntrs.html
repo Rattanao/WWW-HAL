@@ -77,7 +77,14 @@
   td.bad { background: var(--red-bg) !important; color: #9c0006; font-weight: 700; }
   td.na { background: #f2f2f2 !important; text-align: center; }
   td.vent { color: #9c0006; font-weight: 700; font-size: 11px; background: var(--red-bg) !important; text-align: center; }
-  td.note { color: var(--red); font-weight: 700; white-space: normal; min-width: 260px; }
+  td.note { color: var(--red); font-weight: 700; }
+  td.note details { white-space: normal; min-width: 220px; }
+  td.note summary { cursor: pointer; white-space: nowrap; list-style: none; }
+  td.note summary::-webkit-details-marker { display: none; }
+  td.note summary::before { content: "▸ "; }
+  td.note details[open] summary::before { content: "▾ "; }
+  td.note details[open] summary { margin-bottom: 4px; }
+  td.note .noteItem:not(:last-child) { margin-bottom: 3px; }
   tr.crit td { background: var(--yellow) !important; }
   td.transit { background: #FFA500 !important; color: #fff !important; font-weight: 700; }
   /* ล็อกคอลัมน์ NO. / ITEM / CONTAINER NO. ไว้ด้านซ้าย */
@@ -260,7 +267,14 @@ function renderResult() {
   $("result").classList.remove("hidden");
 }
 
-const CENTER = new Set([1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+const CENTER = new Set([0, 1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+const NOTE_COL = 20;
+function noteHtml(note) {
+  if (!note) return "-";
+  const items = note.split(" | ");
+  return `<details><summary>${esc(items.length > 1 ? `⚠ ${items.length} issues` : "⚠ 1 issue")}</summary>` +
+    items.map(t => `<div class="noteItem">${esc(t)}</div>`).join("") + "</details>";
+}
 function drawRows() {
   const q = $("search").value.trim().toLowerCase(), only = $("onlyBad").checked;
   $("tbody").innerHTML = report.rows.map((r, i) => ({ r, cells: C.displayCells(r, i + 1) }))
@@ -273,7 +287,8 @@ function drawRows() {
         const isBl = r.isTransit && j === 3;
         const dest = isBl ? (C.transitDestination(r.cargoMovement) || C.transitDestination(r.cntrsRemarkRaw)) : null;
         const title = isBl ? ` title="${esc(dest || "TRANSIT/TRANSHIPMENT")}"` : "";
-        return `<td class="${[c.s || "", CENTER.has(j) ? "c" : "", j < 3 ? "s" + j : "", isBl ? "transit" : ""].join(" ").trim()}"${title}>${esc(c.v)}</td>`;
+        const content = j === NOTE_COL ? noteHtml(c.v) : esc(c.v);
+        return `<td class="${[c.s || "", CENTER.has(j) ? "c" : "", j < 3 ? "s" + j : "", isBl ? "transit" : ""].join(" ").trim()}"${title}>${content}</td>`;
       }).join("") + "</tr>").join("");
 }
 
