@@ -115,7 +115,7 @@
     <p class="caption">Examples only; B/L numbers shortened</p>
     <ul class="check-list">
       <li><b>B/L No.</b>: the master B/L number; it covers its sub-B/Ls too (…462A, …462B)</li>
-      <li><b>Status</b>, e.g. <code>9  N</code>, <code>7  N</code>, with any number of spaces (<code>7 N</code>, <code>7N</code>); the program puts it in the right place · empty = Status unchanged</li>
+      <li><b>Status</b>, e.g. <code>9  N</code>, <code>7  N</code>, with any number of spaces (<code>7 N</code>, <code>7N</code>); no need to delete an <code>-A</code> / <code>-C</code> ending (<code>7 N-A</code> = <code>7  N</code>); the program puts it in the right place · empty = Status unchanged</li>
       <li><b>POL</b>: 5 letters, e.g. <code>KRPUS</code>, <code>CNSHA</code></li>
     </ul>
   </section>
