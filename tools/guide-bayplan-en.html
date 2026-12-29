@@ -136,7 +136,7 @@ footer { color: var(--muted); font-size: 0.85rem; display: grid; gap: 4px; }
       <li><b>Keeps</b> containers whose agent is HAL / HAC / HAS / HUL (edit the list in <b>Agents changed to HUL</b>) and whose port is ticked (LCH, BKK or both)</li>
       <li><b>Cuts</b> every other agent (SKR, KMD, EMC …) and every other port (SGN …)</li>
       <li>The agent of every kept container becomes <b>HUL</b></li>
-      <li>Every reefer (<b>RF / 22RE / 45RE</b> …): TEMP loses one digit, e.g. <code>-250C</code> → <code>-25C</code>, <code>-180C</code> → <code>-18C</code>, also on containers that are HUL already</li>
+      <li>Every reefer (<b>RF / 22RE / 45RE</b> …): TEMP moves one place: last digit 0 is dropped <code>-250C</code> → <code>-25C</code> · any other last digit gets a point <code>-25C</code> → <code>-2.5C</code> · one digit gets 0. in front <code>-5C</code> → <code>-0.5C</code> · <code>0C</code> stays; also on containers that are HUL already</li>
       <li>The header lines and everything from <code>***Refer to the following remark.</code> (remark, IMDG, VGM) stay unchanged</li>
       <li>Output file name = source name + <code>_HUL_</code> + the ports, e.g. <code>_HUL_BKK-LCH.asc</code>, saved to your Downloads folder</li>
     </ul>

@@ -27,7 +27,7 @@ const COMMON = [
 const FILES = {
   "bayplan.html": [
     ["<summary>1. สิ่งที่แก้</summary>", "<summary>1. What is changed</summary>"],
-    ["<li>ตู้เย็น (RF / 22RE / 45RE) ลด TEMP 1 ตำแหน่ง (-250C → -25C) รวมตู้ที่เป็น HUL อยู่แล้ว</li>", "<li>Reefers (RF / 22RE / 45RE): TEMP loses one digit (-250C → -25C), also on containers already HUL</li>"],
+    ["<li>ตู้เย็น (RF / 22RE / 45RE) ลด TEMP 1 ตำแหน่ง: ท้ายเป็น 0 ตัดทิ้ง (-250C → -25C) · ท้ายไม่ใช่ 0 ใส่จุด (-25C → -2.5C) · หลักเดียวเติม 0. (-5C → -0.5C) · 0C คงเดิม · รวมตู้ที่เป็น HUL อยู่แล้ว</li>", "<li>Reefers (RF / 22RE / 45RE): TEMP moves one place: last digit 0 is dropped (-250C → -25C) · any other last digit gets a point (-25C → -2.5C) · one digit gets 0. in front (-5C → -0.5C) · 0C stays · also on containers already HUL</li>"],
     ["<li>ตั้งแต่บรรทัด ***Refer to the following remark. / IMDG คงเดิม</li>", "<li>The line ***Refer to the following remark. / IMDG and below stay unchanged</li>"],
     ["<p class=\"hint\">ประมวลผลในเบราว์เซอร์ ไม่มีการอัปโหลดไฟล์</p>", "<p class=\"hint\">Processed in your browser, no file is uploaded</p>"],
     ...COMMON,
