@@ -193,7 +193,7 @@
     <div class="page" id="vPage"></div>
   </div>
 </main>
-<footer><a href="https://github.com/Rattanao/Sum-edi">github.com/Rattanao/Sum-edi</a> · Version 2026-12-13a</footer>
+<footer><a href="https://github.com/Rattanao/Sum-edi">github.com/Rattanao/Sum-edi</a> · Version 2026-12-30a</footer>
 
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -382,7 +382,8 @@ function readCntrs(bytes, discharge) {
       out[last].transit ||= (v.slice(20).join(" ").match(RE_TRANSIT) || [, ""])[1];
       continue;
     }
-    last = null;
+    // page header: the last container may go on under it (FLAT RACK DIRECT DELIVERY on the next page)
+    if (v[0] !== "CONTAINER LIST FOR FEEDER" && v[1] !== "CONTAINER NO.") last = null;
     const k = v.indexOf("Port Of Delivery");
     if (k >= 0) deliv = (v.slice(k + 1).find(Boolean) || discharge).toUpperCase();
     if (v[0].startsWith("SHED NUMBER")) { const m = (v.slice(1).find(Boolean) || "").match(/^\d+/); if (m) shed = m[0].padStart(4, "0"); }
@@ -812,7 +813,9 @@ function readCntrsRows(bytes) {
     } else if (cur && !v[0] && !v[3] && !v[15] && (v[9] || rem)) {   // 2nd consignee line / more REMARK lines
       if (v[9]) cur.cons.push(v[9]);
       if (rem) cur.rlines.push(rem);
-    } else cur = null;
+    // page footer / header: the container may go on on the next page (SKHU4850135: FLAT RACK DIRECT DELIVERY);
+    // SHED NUMBER and the totals (column D) end it
+    } else if (v[0] !== "CONTAINER LIST FOR FEEDER" && v[1] !== "CONTAINER NO." && (v[0] || v[3] || v[15])) cur = null;
   }
   for (const c of rows) c.remark = c.rlines.join(" ");
   return { head, rows };
